@@ -26,7 +26,11 @@
     },
     {
       "source": "/tryoutcpns2026/",
-      "destination": "/index.html"
+      "destination": "/tryout.html"
+    },
+    {
+      "source": "/tryoutcpns2026/index.html",
+      "destination": "/tryout.html"
     },
     {
       "source": "/tryoutcpns2026/(.*)",
