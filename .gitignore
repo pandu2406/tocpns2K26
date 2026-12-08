@@ -1,0 +1,9 @@
+raw/
+scripts/__pycache__/
+data/tryout_history.json
+data/*.tmp.*
+.env
+.env.local
+.vercel/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,13 @@
+{
+  "name": "tryout-skd-cpns-2026",
+  "version": "2.0.0",
+  "description": "Simulasi CAT BKN SKD CPNS 2026 — 100 Paket Auto-Flip, Info Formasi 22 Instansi, Riwayat & Analisis Nilai",
+  "type": "module",
+  "main": "server.mjs",
+  "scripts": {
+    "start": "node server.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

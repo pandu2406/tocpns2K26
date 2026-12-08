@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CAT SKD CPNS 2026 — 100 Paket Tryout Auto-Flip</title>
+  <meta name="description" content="Simulasi CAT BKN SKD CPNS 2026 lengkap dengan 100 paket soal Auto-Flip, Info Formasi 22 Instansi, Smart Search Rumpun Ilmu, serta Riwayat &amp; Analisis Nilai." />
+  <link rel="canonical" href="https://maulanapandudinata.com/tryoutcpns2026/" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="app">
+    <!-- Top Navigation Bar (Dashboard & Result Mode) -->
+    <header id="main-header" class="main-header">
+      <div class="container header-inner">
+        <div class="brand">
+          <div class="brand-badge">CAT</div>
+          <div>
+            <h1>Tryout SKD CPNS 2026</h1>
+            <p class="brand-sub">Simulasi CAT BKN • KepmenPANRB No. 674/2026 • 100 Paket Auto-Flip</p>
+          </div>
+        </div>
+        <div class="header-actions">
+          <nav class="tab-nav" aria-label="Navigasi Utama">
+            <button type="button" class="tab-btn active" data-nav="dashboard">Daftar Paket</button>
+            <button type="button" class="tab-btn" data-nav="formasi">Info Formasi 2026</button>
+            <button type="button" class="tab-btn" data-nav="history">Riwayat &amp; Analisis Nilai</button>
+          </nav>
+          <button type="button" id="theme-toggle-btn" class="icon-btn" title="Ubah Tema Terang/Gelap" aria-label="Ubah Tema">
+            <span id="theme-icon">🌙</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- DASHBOARD VIEW -->
+    <main id="view-dashboard" class="container view active">
+      <section class="hero-strip">
+        <div class="hero-copy">
+          <span class="pill pill-info">Standar CAT BKN 2026 • 110 Soal • 100 Menit • Skor Maks 550</span>
+          <h2>100 Paket Tryout SKD dengan Auto-Flip &amp; Analisis Nilai</h2>
+          <p>
+            Tersedia <strong>100 paket lengkap</strong> (masing-masing 110 soal: 30 TWK, 35 TIU termasuk Figural SVG, dan 45 TKP skala 1–5)
+            serta penyimpanan riwayat permanen untuk melacak tren skor dan penguasaan 20 sub-materi.
+            Setiap run otomatis mengacak urutan soal dan opsi A–E dengan seed kriptografis baru.
+          </p>
+        </div>
+        <div class="hero-stats" id="dashboard-summary-stats">
+          <div class="stat-box">
+            <span class="stat-label">Total Bank Soal</span>
+            <strong class="stat-value">100 Paket</strong>
+            <span class="stat-note">11.000 Slot • 3.350 Unik</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Total Run Selesai</span>
+            <strong class="stat-value" id="stat-total-runs">0</strong>
+            <span class="stat-note">Tersimpan Permanen</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Skor Tertinggi</span>
+            <strong class="stat-value" id="stat-best-score">—</strong>
+            <span class="stat-note" id="stat-pass-rate">Belum ada riwayat</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Resume Banner if active session exists -->
+      <section id="resume-banner" class="resume-banner hidden">
+        <div class="resume-info">
+          <span class="pill pill-warn">Sesi Ujian Tersimpan</span>
+          <div>
+            <strong id="resume-title">Paket 01</strong>
+            <p id="resume-meta">Run #1 • Terjawab 0/110 soal</p>
+          </div>
+        </div>
+        <div class="resume-actions">
+          <button type="button" id="btn-discard-session" class="btn btn-ghost">Buang Sesi</button>
+          <button type="button" id="btn-resume-session" class="btn btn-primary">Lanjutkan Ujian</button>
+        </div>
+      </section>
+
+      <!-- Bonus Cross-Package Mixed Mode Card -->
+      <section class="bonus-banner">
+        <div class="bonus-copy">
+          <span class="pill pill-accent">Mode Ekstra • Lintas 10 Paket</span>
+          <h3>Tryout Campuran Lintas 10 Paket (110 Soal Acak Penuh)</h3>
+          <p>
+            Mengambil 30 TWK, 35 TIU (10 Verbal, 20 Numerik, 5 Figural), dan 45 TKP secara acak dari gabungan
+            seluruh 1.100 soal lintas Paket 01–10. Selalu menghasilkan kombinasi baru setiap run!
+          </p>
+        </div>
+        <button type="button" id="btn-start-cross-package" class="btn btn-accent">
+          Mulai Mode Campuran ⇄
+        </button>
+      </section>
+
+      <!-- 100 Package Filter & Cards Grid -->
+      <section>
+        <div class="section-head">
+          <h3>Pilih Paket Tryout (Paket 01 – 100)</h3>
+          <span class="muted">Passing Grade Umum: TWK ≥ 65 • TIU ≥ 80 • TKP ≥ 166</span>
+        </div>
+
+        <div id="pkg-progress-summary" class="pkg-progress-strip">Memuat progres 100 paket...</div>
+
+        <div class="card pkg-toolbar">
+          <div id="pkg-series-tabs" class="series-pills" role="tablist" aria-label="Seri Paket 01 hingga 100">
+            <button type="button" class="filter-chip active" data-series="1">01–10 (Master)</button>
+            <button type="button" class="filter-chip" data-series="2">11–20</button>
+            <button type="button" class="filter-chip" data-series="3">21–30</button>
+            <button type="button" class="filter-chip" data-series="4">31–40</button>
+            <button type="button" class="filter-chip" data-series="5">41–50</button>
+            <button type="button" class="filter-chip" data-series="6">51–60</button>
+            <button type="button" class="filter-chip" data-series="7">61–70</button>
+            <button type="button" class="filter-chip" data-series="8">71–80</button>
+            <button type="button" class="filter-chip" data-series="9">81–90</button>
+            <button type="button" class="filter-chip" data-series="10">91–100</button>
+            <button type="button" class="filter-chip" data-series="all">Semua (100)</button>
+          </div>
+          <div class="pkg-filter-row">
+            <input type="text" id="pkg-search" class="search-input" placeholder="Cari nomor/judul paket (mis. Paket 45, HOTS, Kebangsaan)..." />
+            <select id="pkg-diff-filter">
+              <option value="">Semua Level</option>
+              <option value="Dasar">Dasar</option>
+              <option value="Menengah">Menengah</option>
+              <option value="HOTS">HOTS</option>
+              <option value="Prediksi 2026">Prediksi 2026</option>
+            </select>
+            <select id="pkg-status-filter">
+              <option value="">Semua Status</option>
+              <option value="untried">Belum Dicoba</option>
+              <option value="tried">Sudah Dicoba</option>
+              <option value="passed">Sudah Lulus PG</option>
+            </select>
+          </div>
+        </div>
+
+        <div id="packages-grid" class="packages-grid">
+          <div class="loading-box">Memuat 100 paket soal SKD 2026...</div>
+        </div>
+      </section>
+
+      <!-- Sumber & Referensi Bank Soal -->
+      <section id="sources-section" class="card sources-card">
+        <div class="card-head">
+          <div>
+            <h3>Sumber &amp; Referensi Bank Soal</h3>
+            <p class="muted small">Daftar regulasi resmi, perundang-undangan, serta portal latihan CPNS yang menjadi acuan adaptasi 1.100 butir soal.</p>
+          </div>
+          <span class="pill pill-info">KepmenPANRB No. 674/2026</span>
+        </div>
+        <div id="sources-list" class="sources-grid"></div>
+      </section>
+    </main>
+
+    <!-- INFO FORMASI CPNS 2026 VIEW -->
+    <main id="view-formasi" class="container view">
+      <section class="hero-strip">
+        <div class="hero-copy">
+          <span class="pill pill-accent">Bekal Pendaftaran CPNS 2026 • Data Pemetaan Resmi 22 Instansi</span>
+          <h2>Pemetaan Formasi, Kualifikasi Jurusan, Penempatan &amp; Target Skor SKD 2026</h2>
+          <p>
+            Seluruh isian dari buku kerja Excel <strong>Pemetaan_Formasi_CPNS_2026.xlsx</strong> tersedia lengkap di sini:
+            ringkasan 22 instansi, pencarian 21.786 baris jabatan &amp; jurusan, acuan passing grade plus target aman +10%,
+            rekap 11.286 unit penempatan, serta tautan dokumen PDF resmi.
+          </p>
+          <div class="formasi-downloads">
+            <a href="./api/formasi/download/xlsx" class="btn btn-primary btn-sm">Unduh Excel (.xlsx) ↓</a>
+            <a href="./api/formasi/download/csv" class="btn btn-secondary btn-sm">Unduh CSV Master ↓</a>
+            <a href="./api/formasi/panduan" target="_blank" rel="noopener noreferrer" class="btn btn-ghost btn-sm">Buka Panduan Acuan (HTML) ↗</a>
+          </div>
+        </div>
+        <div class="hero-stats">
+          <div class="stat-box">
+            <span class="stat-label">Total Instansi</span>
+            <strong class="stat-value" id="f-stat-instansi">22</strong>
+            <span class="stat-note">Kementerian/Lembaga</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Total Formasi</span>
+            <strong class="stat-value" id="f-stat-formasi">132.498</strong>
+            <span class="stat-note">Terekstrak &amp; Cocok</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Rincian Penempatan</span>
+            <strong class="stat-value" id="f-stat-baris">21.786</strong>
+            <span class="stat-note">Baris Master Formasi</span>
+          </div>
+        </div>
+      </section>
+
+      <section id="formasi-user-benchmark" class="resume-banner hidden" style="background:var(--primary-soft);border-color:var(--primary);"></section>
+
+      <div class="formasi-subtabs" role="tablist" aria-label="Kategori Pemetaan Formasi">
+        <button type="button" class="btn btn-secondary btn-sm active" data-fsubtab="master">Filter &amp; Smart Search Jurusan (21.786)</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-fsubtab="ringkasan">Ringkasan 22 Instansi</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-fsubtab="pg">Passing Grade &amp; Target Skor</button>
+        <button type="button" class="btn btn-secondary btn-sm" data-fsubtab="rekap">Rekap Unit (11.286) &amp; Referensi</button>
+      </div>
+
+      <!-- Subtab 1 (Default): Filter & Smart Search Jurusan -->
+      <section id="fpanel-master" class="fpanel">
+        <div class="card filter-card">
+          <div class="smart-search-head">
+            <div class="form-group" style="flex:1;">
+              <label for="f-master-q">Jurusan Anda / Kata Kunci Jabatan (Smart Search Rumpun Ilmu)</label>
+              <input type="text" id="f-master-q" placeholder="Ketik jurusan Anda, mis. Teknik Informatika, Akuntansi, Hukum, Keperawatan, SMA..." />
+            </div>
+            <label class="toggle-inline smart-toggle" title="Otomatis carikan jurusan sejenis dalam rumpun ilmu yang sama dan jabatan yang familiar">
+              <input type="checkbox" id="f-master-smart" checked />
+              <span>Smart Search Rumpun Ilmu</span>
+            </label>
+          </div>
+
+          <div class="smart-presets" id="f-smart-presets">
+            <span class="muted small" style="font-weight:700;">Contoh Jurusan Populer:</span>
+            <button type="button" class="filter-chip" data-preset="Teknik Informatika">Teknik Informatika / TI</button>
+            <button type="button" class="filter-chip" data-preset="Statistika">Statistika / Matematika</button>
+            <button type="button" class="filter-chip" data-preset="Akuntansi">Ekonomi / Akuntansi</button>
+            <button type="button" class="filter-chip" data-preset="Ilmu Hukum">Ilmu Hukum</button>
+            <button type="button" class="filter-chip" data-preset="Administrasi Publik">Adm. Publik / Pemerintahan</button>
+            <button type="button" class="filter-chip" data-preset="Pertanian">Pertanian / Kehutanan / Biologi</button>
+            <button type="button" class="filter-chip" data-preset="Keperawatan">Kesehatan / Gizi / Farmasi</button>
+            <button type="button" class="filter-chip" data-preset="Teknik Sipil">Teknik Sipil / Industri</button>
+            <button type="button" class="filter-chip" data-preset="Ilmu Komunikasi">Komunikasi / Psikologi</button>
+            <button type="button" class="filter-chip" data-preset="SMA">SMA / SMK / SLTA</button>
+          </div>
+
+          <div class="filter-grid">
+            <div class="form-group">
+              <label for="f-master-instansi">Instansi</label>
+              <select id="f-master-instansi"><option value="">Semua 22 Instansi</option></select>
+            </div>
+            <div class="form-group">
+              <label for="f-master-jenjang">Jenjang Pendidikan</label>
+              <select id="f-master-jenjang"><option value="">Semua Jenjang</option></select>
+            </div>
+            <div class="form-group">
+              <label for="f-master-jalur">Jalur Kebutuhan</label>
+              <select id="f-master-jalur">
+                <option value="">Semua Jalur</option>
+                <option value="umum">Umum (&gt; 0)</option>
+                <option value="cumlaude">Cumlaude (&gt; 0)</option>
+                <option value="disabilitas">Disabilitas (&gt; 0)</option>
+                <option value="papua">Putra/Putri Papua (&gt; 0)</option>
+                <option value="kalimantan">Putra/Putri Kalimantan (&gt; 0)</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="f-master-wilayah">Wilayah / Provinsi</label>
+              <input type="text" id="f-master-wilayah" placeholder="Contoh: Jambi, Jawa, Aceh, Pusat..." />
+            </div>
+            <div class="form-group">
+              <label for="f-master-sort">Urutkan</label>
+              <select id="f-master-sort">
+                <option value="relevance">Paling Cocok (Smart Search)</option>
+                <option value="total_desc">Kuota Terbesar</option>
+                <option value="total_asc">Kuota Terkecil</option>
+                <option value="instansi_asc">Instansi (A–Z)</option>
+                <option value="jabatan_asc">Jabatan (A–Z)</option>
+              </select>
+            </div>
+          </div>
+          <div class="filter-footer">
+            <div id="f-master-summary" class="muted small">Memuat...</div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button type="button" id="f-master-reset" class="btn btn-ghost btn-sm">Reset Filter</button>
+              <button type="button" id="f-master-prev" class="btn btn-secondary btn-sm">« Sebelumnya</button>
+              <span id="f-master-page-label" class="small muted">Hal 1 / 1</span>
+              <button type="button" id="f-master-next" class="btn btn-secondary btn-sm">Berikutnya »</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="f-smart-panel" class="card smart-panel hidden"></div>
+        <div id="f-master-results" class="formasi-results-list"></div>
+      </section>
+
+      <!-- Subtab 2: Ringkasan 22 Instansi -->
+      <section id="fpanel-ringkasan" class="fpanel hidden">
+        <div class="section-head">
+          <h3>Ringkasan 22 Instansi CPNS 2026 &amp; Target Aman SKD</h3>
+          <input type="text" id="f-ringkasan-search" class="search-input" placeholder="Filter instansi, KepmenPANRB, atau penempatan..." />
+        </div>
+        <div id="formasi-ringkasan-list" class="instansi-grid">
+          <div class="loading-box">Memuat ringkasan 22 instansi...</div>
+        </div>
+      </section>
+
+      <!-- Subtab 3: Passing Grade & Target Skor -->
+      <section id="fpanel-pg" class="fpanel hidden">
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Acuan Passing Grade Resmi 2026 &amp; Benchmark Historis 22 Instansi</h3>
+              <p class="muted small">Berdasarkan KepmenPANRB No. 674/2026 dan estimasi target aman (+10% buffer dari cutoff SKD 2024).</p>
+            </div>
+          </div>
+          <div id="f-pg-table-wrap"></div>
+        </div>
+      </section>
+
+      <!-- Subtab 4: Rekap Unit & Referensi -->
+      <section id="fpanel-rekap" class="fpanel hidden">
+        <div class="card filter-card">
+          <div class="card-head">
+            <div>
+              <h3>Rekap Penempatan per Unit Kerja (11.286 Unit)</h3>
+              <p class="muted small">Ringkasan distribusi formasi per unit eselon/satker dan daftar jabatan pada unit tersebut.</p>
+            </div>
+          </div>
+          <div class="filter-grid" style="grid-template-columns:2fr 1fr;">
+            <div class="form-group">
+              <label for="f-rekap-q">Cari Unit Kerja / Wilayah / Jabatan</label>
+              <input type="text" id="f-rekap-q" placeholder="Contoh: Batang Hari, Puskesmas, KPP, Kejari..." />
+            </div>
+            <div class="form-group">
+              <label for="f-rekap-instansi">Instansi</label>
+              <select id="f-rekap-instansi"><option value="">Semua 22 Instansi</option></select>
+            </div>
+          </div>
+          <div class="filter-footer">
+            <div id="f-rekap-summary" class="muted small">Memuat...</div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button type="button" id="f-rekap-prev" class="btn btn-secondary btn-sm">« Sebelumnya</button>
+              <span id="f-rekap-page-label" class="small muted">Hal 1 / 1</span>
+              <button type="button" id="f-rekap-next" class="btn btn-secondary btn-sm">Berikutnya »</button>
+            </div>
+          </div>
+        </div>
+        <div id="f-rekap-results" class="formasi-results-list" style="margin-bottom:20px;"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Referensi Kemenkeu Eselon I (74 Baris)</h3>
+              <p class="muted small">Catatan dari workbook: file rincian komposisi Eselon I (1.230 kursi, indikasi arsip 2024) dipisahkan dari total formasi KepmenPANRB 675/2026.</p>
+            </div>
+          </div>
+          <div id="f-kemenkeu-ref-list"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h3>Inventaris Dokumen Resmi Pengumuman &amp; Lampiran (49 File PDF/Drive)</h3>
+              <p class="muted small">Daftar lengkap dokumen sumber pengumuman dan lampiran formasi dari masing-masing instansi.</p>
+            </div>
+          </div>
+          <div id="f-drive-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- HISTORY & ANALYTICS VIEW -->
+    <main id="view-history" class="container view">
+      <div id="history-analytics-root"></div>
+    </main>
+
+    <!-- EXAM ROOM VIEW (CAT BKN INTERFACE) -->
+    <section id="view-exam" class="exam-shell view">
+      <header class="exam-topbar">
+        <div class="exam-title-group">
+          <button type="button" id="btn-exit-exam" class="btn btn-ghost btn-sm" title="Kembali ke Daftar Paket">← Keluar</button>
+          <div>
+            <div class="exam-title-row">
+              <strong id="exam-pkg-title">Paket 01</strong>
+              <span id="exam-run-badge" class="pill pill-seed">Run #1 • Seed #00000000</span>
+            </div>
+            <span id="exam-mode-label" class="muted small">Auto-Flip per Subtes • PG Umum</span>
+          </div>
+        </div>
+
+        <div class="exam-controls">
+          <label class="toggle-inline" title="Otomatis pindah ke soal berikutnya setelah memilih jawaban">
+            <input type="checkbox" id="chk-auto-advance" />
+            <span>Auto-Lanjut</span>
+          </label>
+          <div class="font-controls" role="group" aria-label="Ukuran Teks">
+            <button type="button" id="btn-font-dec" class="icon-btn sm" title="Perkecil Teks">A-</button>
+            <button type="button" id="btn-font-inc" class="icon-btn sm" title="Perbesar Teks">A+</button>
+          </div>
+          <button type="button" id="exam-theme-toggle" class="icon-btn sm" title="Ubah Tema">🌙</button>
+          <div class="timer-box" id="exam-timer-box">
+            <span class="timer-label">Sisa Waktu</span>
+            <strong id="exam-timer">100:00</strong>
+          </div>
+          <button type="button" id="btn-finish-exam" class="btn btn-success">Selesai Ujian</button>
+        </div>
+      </header>
+
+      <div class="exam-workspace">
+        <!-- Main Question Area -->
+        <div class="question-pane">
+          <div class="question-card" id="question-card">
+            <div class="q-meta-bar">
+              <div class="q-meta-left">
+                <span class="q-number-badge" id="q-number-label">Soal 1 / 110</span>
+                <span class="subtest-badge" id="q-subtest-badge">TWK</span>
+                <span class="kategori-pill" id="q-kategori-label">Nasionalisme</span>
+              </div>
+              <div class="q-meta-right">
+                <span class="orig-id-tag" id="q-orig-id">ID Asli: P01-TWK-01</span>
+                <span class="answered-counter" id="q-answered-summary">Terjawab: 0 / 110</span>
+              </div>
+            </div>
+
+            <div class="q-body" id="q-body">
+              <div id="q-stem" class="q-stem">Memuat soal...</div>
+              <div id="q-figural-stage" class="figural-stage hidden"></div>
+              <div id="q-options" class="q-options"></div>
+            </div>
+
+            <div class="q-footer-bar">
+              <div class="q-footer-left">
+                <button type="button" id="btn-prev-q" class="btn btn-secondary">← Sebelumnya</button>
+                <button type="button" id="btn-flag-q" class="btn btn-warn-outline">Ragu-ragu (R)</button>
+                <button type="button" id="btn-clear-q" class="btn btn-ghost">Hapus Pilihan</button>
+              </div>
+              <div class="q-footer-right">
+                <button type="button" id="btn-save-next" class="btn btn-primary">Simpan &amp; Lanjutkan →</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="shortcut-hint">
+            Pintasan Keyboard: <kbd>A</kbd>–<kbd>E</kbd> atau <kbd>1</kbd>–<kbd>5</kbd> pilih jawaban •
+            <kbd>←</kbd> / <kbd>→</kbd> pindah soal • <kbd>R</kbd> tandai ragu-ragu
+          </div>
+        </div>
+
+        <!-- Side Navigation Grid -->
+        <aside class="nav-pane" id="nav-pane">
+          <div class="nav-pane-head">
+            <strong>Navigasi Nomor Soal</strong>
+            <button type="button" id="btn-toggle-drawer" class="btn btn-ghost btn-sm mobile-only">Tutup</button>
+          </div>
+          <div class="nav-filter-tabs" id="nav-filter-tabs">
+            <button type="button" class="filter-chip active" data-filter="all">Semua</button>
+            <button type="button" class="filter-chip" data-filter="TWK">TWK</button>
+            <button type="button" class="filter-chip" data-filter="TIU">TIU</button>
+            <button type="button" class="filter-chip" data-filter="TKP">TKP</button>
+            <button type="button" class="filter-chip" data-filter="flagged">Ragu</button>
+            <button type="button" class="filter-chip" data-filter="empty">Kosong</button>
+          </div>
+          <div id="nav-grid" class="nav-grid"></div>
+          <div class="nav-legend">
+            <span><i class="dot dot-answered"></i> Terjawab</span>
+            <span><i class="dot dot-flagged"></i> Ragu</span>
+            <span><i class="dot dot-empty"></i> Kosong</span>
+            <span><i class="dot dot-current"></i> Aktif</span>
+          </div>
+        </aside>
+      </div>
+      <button type="button" id="btn-mobile-nav" class="mobile-nav-fab">Nomor Soal (1–110)</button>
+    </section>
+
+    <!-- RESULT & PEMBAHASAN VIEW -->
+    <main id="view-result" class="container view">
+      <div class="result-top-actions">
+        <button type="button" id="btn-back-dashboard" class="btn btn-secondary">← Kembali ke Daftar Paket</button>
+        <div class="result-action-right">
+          <button type="button" id="btn-print-result" class="btn btn-ghost">Cetak Hasil</button>
+          <button type="button" id="btn-rerun-flipped" class="btn btn-primary">Ulangi Paket (Auto-Flip Baru) ⇄</button>
+        </div>
+      </div>
+
+      <section id="result-status-banner" class="result-banner"></section>
+
+      <section class="result-score-grid" id="result-subtest-cards"></section>
+
+      <section class="card analytics-card">
+        <div class="card-head">
+          <h3>Analisis Penguasaan per Sub-Materi</h3>
+          <span class="muted" id="result-run-meta"></span>
+        </div>
+        <div id="result-category-breakdown" class="category-breakdown"></div>
+      </section>
+
+      <section class="card pembahasan-card">
+        <div class="card-head pembahasan-head">
+          <div>
+            <h3>Pembahasan Lengkap Soal</h3>
+            <p class="muted small">Menampilkan urutan soal sesuai Run Anda, kunci jawaban, bobot TKP 1–5, serta pembahasan detail.</p>
+          </div>
+          <div class="nav-filter-tabs" id="review-filter-tabs">
+            <button type="button" class="filter-chip active" data-rfilter="all">Semua (110)</button>
+            <button type="button" class="filter-chip" data-rfilter="TWK">TWK</button>
+            <button type="button" class="filter-chip" data-rfilter="TIU">TIU</button>
+            <button type="button" class="filter-chip" data-rfilter="TKP">TKP</button>
+            <button type="button" class="filter-chip" data-rfilter="wrong">Salah / Skor &lt; 5</button>
+            <button type="button" class="filter-chip" data-rfilter="empty">Kosong</button>
+          </div>
+        </div>
+        <div id="pembahasan-list" class="pembahasan-list"></div>
+      </section>
+    </main>
+
+    <!-- PRE-START CONFIG MODAL -->
+    <div id="modal-prestart" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="prestart-title">
+      <div class="modal-card">
+        <div class="modal-head">
+          <div>
+            <span class="pill pill-info" id="prestart-badge">Paket 01</span>
+            <h3 id="prestart-title">Konfigurasi Mulai Tryout</h3>
+          </div>
+          <button type="button" id="btn-close-prestart" class="icon-btn sm" aria-label="Tutup">✕</button>
+        </div>
+        <p id="prestart-desc" class="muted"></p>
+
+        <div class="prestart-run-info" id="prestart-run-info"></div>
+
+        <form id="prestart-form" class="prestart-form">
+          <div class="identity-fieldset">
+            <div class="identity-title">Identitas Peserta Tryout</div>
+            <div class="identity-grid">
+              <div class="form-group">
+                <label for="cfg-nama">Nama Lengkap <span style="color:var(--danger);">*</span></label>
+                <input type="text" id="cfg-nama" required maxlength="80" placeholder="Contoh: Maulana Pandudinata" />
+              </div>
+              <div class="form-group">
+                <label for="cfg-no-peserta">Nomor Peserta / NIK (Opsional)</label>
+                <input type="text" id="cfg-no-peserta" maxlength="32" placeholder="Otomatis jika dikosongkan" />
+              </div>
+            </div>
+            <div class="form-group" style="margin-top:8px;">
+              <label for="cfg-instansi">Instansi / Formasi Tujuan (Opsional)</label>
+              <input type="text" id="cfg-instansi" maxlength="80" placeholder="Contoh: BPS / Analis Kebijakan Ahli Pertama" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-formasi">Kategori Formasi (Nilai Ambang Batas)</label>
+            <select id="cfg-formasi">
+              <option value="umum">Kebutuhan Umum (TWK ≥ 65, TIU ≥ 80, TKP ≥ 166)</option>
+              <option value="cumlaude">Cumlaude / Diaspora (Kumulatif ≥ 311, TIU ≥ 85)</option>
+              <option value="khusus">Disabilitas / Putra-Putri Papua (Kumulatif ≥ 286, TIU ≥ 60)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-flip-mode">Mode Auto-Flip Urutan Soal</label>
+            <select id="cfg-flip-mode">
+              <option value="subtest">Auto-Flip per Subtes — Standar CAT (TWK #1–30, TIU #31–65, TKP #66–110 diacak dalam subtes)</option>
+              <option value="mixed">Auto-Flip Campur Total 1–110 (Seluruh TWK, TIU, TKP diacak menyilang)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="cfg-timer">Durasi Waktu Ujian</label>
+            <select id="cfg-timer">
+              <option value="100">100 Menit (Standar Umum CAT BKN)</option>
+              <option value="130">130 Menit (Khusus Disabilitas Sensorik Netra)</option>
+              <option value="0">Tanpa Batas Waktu (Mode Latihan Santai)</option>
+            </select>
+          </div>
+
+          <div class="form-checks">
+            <label class="check-row">
+              <input type="checkbox" id="cfg-shuffle-options" checked />
+              <span><strong>Auto-Flip Posisi Opsi A–E</strong> (Mengacak pilihan jawaban A–E beserta pemetaan kunci &amp; skor TKP 1–5)</span>
+            </label>
+            <label class="check-row">
+              <input type="checkbox" id="cfg-auto-advance" />
+              <span><strong>Auto-Lanjut Soal</strong> (Langsung geser ke nomor berikut setelah klik opsi)</span>
+            </label>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" id="btn-cancel-prestart" class="btn btn-ghost">Batal</button>
+            <button type="submit" class="btn btn-primary">Mulai Ujian Sekarang (Auto-Flip) →</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- FINISH CONFIRM MODAL -->
+    <div id="modal-finish" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="finish-title">
+      <div class="modal-card modal-sm">
+        <h3 id="finish-title">Akhiri Tryout Sekarang?</h3>
+        <p id="finish-summary" class="muted"></p>
+        <div class="modal-actions">
+          <button type="button" id="btn-cancel-finish" class="btn btn-secondary">Kembali Mengerjakan</button>
+          <button type="button" id="btn-confirm-finish" class="btn btn-success">Ya, Kumpulkan &amp; Nilai</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>

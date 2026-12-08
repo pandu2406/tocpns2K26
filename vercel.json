@@ -1,0 +1,36 @@
+{
+  "version": 2,
+  "outputDirectory": "public",
+  "functions": {
+    "api/router.mjs": {
+      "memory": 1024,
+      "maxDuration": 30,
+      "includeFiles": "data/**"
+    }
+  },
+  "redirects": [
+    {
+      "source": "/tryoutcpns2026",
+      "destination": "/tryoutcpns2026/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": "/api/router?__route=/api/$1"
+    },
+    {
+      "source": "/tryoutcpns2026/api/(.*)",
+      "destination": "/api/router?__route=/api/$1&__prefix=/tryoutcpns2026"
+    },
+    {
+      "source": "/tryoutcpns2026/",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/tryoutcpns2026/(.*)",
+      "destination": "/$1"
+    }
+  ]
+}

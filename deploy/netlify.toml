@@ -1,0 +1,14 @@
+# Gabungkan blok [[redirects]] ini ke netlify.toml pada repo maulanapandudinata.com
+# Ganti <USERNAME_HF> dengan username Hugging Face Anda.
+
+[[redirects]]
+  from = "/tryoutcpns2026"
+  to = "/tryoutcpns2026/"
+  status = 302
+  force = true
+
+[[redirects]]
+  from = "/tryoutcpns2026/*"
+  to = "https://<USERNAME_HF>-tryoutcpns2026.hf.space/tryoutcpns2026/:splat"
+  status = 200
+  force = true

@@ -1,0 +1,15 @@
+{
+  "redirects": [
+    {
+      "source": "/tryoutcpns2026",
+      "destination": "/tryoutcpns2026/",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/tryoutcpns2026/:path*",
+      "destination": "https://<USERNAME_HF>-tryoutcpns2026.hf.space/tryoutcpns2026/:path*"
+    }
+  ]
+}

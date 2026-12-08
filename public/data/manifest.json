@@ -1,0 +1,1805 @@
+{
+  "title": "Tryout SKD CPNS 2026 — 100 Paket CAT Auto-Flip",
+  "regulation": "KepmenPANRB No. 674 Tahun 2026",
+  "totalPackages": 100,
+  "totalQuestions": 11000,
+  "uniqueOriginals": 3380,
+  "sources": [
+    {
+      "group": "Regulasi, Portal Resmi & Pedoman Bahasa",
+      "items": [
+        "Keputusan Menteri PANRB Nomor 674 Tahun 2026 (Jumlah 110 soal, bobot TWK/TIU 5/0, TKP 1–5, durasi 100 menit, nilai ambang batas Umum/Khusus)",
+        "UUD NRI 1945 (Pasal 1–37 & Amandemen I–IV), Pancasila, UU No. 20/2023 (ASN), UU No. 3/2002 (Pertahanan Negara), UU No. 12/2011, EYD V & KBBI Daring"
+      ],
+      "links": [
+        {
+          "label": "CAT BKN",
+          "url": "https://cat.bkn.go.id"
+        },
+        {
+          "label": "SSCASN BKN",
+          "url": "https://sscasn.bkn.go.id"
+        },
+        {
+          "label": "EYD V Kemendikbud",
+          "url": "https://ejaan.kemdikbud.go.id"
+        },
+        {
+          "label": "KBBI Daring",
+          "url": "https://kbbi.kemdikbud.go.id"
+        }
+      ]
+    },
+    {
+      "group": "Portal Edukasi SKD (Referensi Pola & Topik)",
+      "items": [
+        "Bank soal memuat 100 paket (11.000 slot butir soal) terdiri dari 3.380 butir unik: Paket 01–10 (Inti + variasi TIU HOTS 2026) dan Paket 11–100 (TIU Numerik, Pola Tabel/3×3, Kelengkapan Data, Optimalisasi Biaya, Figural SVG & Memperkuat/Memperlemah Argumen baru), mengacu portal edukasi CPNS:"
+      ],
+      "links": [
+        {
+          "label": "Analitica",
+          "url": "https://analitica.id"
+        },
+        {
+          "label": "BelajarBro",
+          "url": "https://belajarbro.id"
+        },
+        {
+          "label": "JadiASN",
+          "url": "https://jadiasn.id"
+        },
+        {
+          "label": "CPNSDaily",
+          "url": "https://cpnsdaily.id"
+        },
+        {
+          "label": "MisiPNS",
+          "url": "https://misipns.com"
+        },
+        {
+          "label": "RuangTes",
+          "url": "https://ruangtes.id"
+        },
+        {
+          "label": "SkillAcademy",
+          "url": "https://www.skillacademy.com"
+        },
+        {
+          "label": "SmartCASN",
+          "url": "https://smartcasn.com"
+        },
+        {
+          "label": "PintuASN",
+          "url": "https://pintuasn.com"
+        },
+        {
+          "label": "SinauCPNS",
+          "url": "https://sinaucpns.com"
+        },
+        {
+          "label": "Drillo",
+          "url": "https://drillo.id"
+        },
+        {
+          "label": "Latsolia",
+          "url": "https://latsolia.com"
+        },
+        {
+          "label": "BerkarirASN",
+          "url": "https://berkarirasn.id"
+        }
+      ]
+    },
+    {
+      "group": "Metodologi Penyusunan & Verifikasi Lokal",
+      "items": [
+        "Setiap soal diberi ID internal (mis. P04-TWK-26) untuk keperluan pengacakan Auto-Flip dan pengecekan bebas duplikasi lintas paket.",
+        "200 soal TIU Numerik & 50 soal TIU Figural SVG (18 arketipe visual) dihitung dengan aritmetika eksak Python dan dijamin memiliki 5 opsi unik.",
+        "Panjang karakter opsi TKP, TWK, dan TIU Verbal diseimbangkan agar tidak ada pola 'jawaban terpanjang pasti benar'."
+      ],
+      "links": []
+    }
+  ],
+  "packages": [
+    {
+      "id": "paket-01",
+      "code": "Paket 01",
+      "title": "Fondasi Kebangsaan & Logika Dasar",
+      "difficulty": "Dasar",
+      "tier": "master",
+      "series": 1,
+      "description": "Fokus pada dasar kebangsaan (Sumpah Pemuda, Budi Utomo), Pancasila Sila 1–2, UUD Pasal 1–6, EYD V dasar, silogisme kategoris, serta etika layanan publik dasar.",
+      "file": "paket-01.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-02",
+      "code": "Paket 02",
+      "title": "Standar CAT BKN: Tata Negara & Analitis",
+      "difficulty": "Dasar",
+      "tier": "master",
+      "series": 1,
+      "description": "Membahas BPUPKI/PPKI, anti-gratifikasi, Sishankamrata, Pancasila Sila 3–4, kalimat efektif SPOK, silogisme kondisional, jadwal shift, dan layanan kelompok rentan.",
+      "file": "paket-02.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-03",
+      "code": "Paket 03",
+      "title": "Penguatan Pilar Negara & Penalaran Data",
+      "difficulty": "Menengah",
+      "tier": "master",
+      "series": 1,
+      "description": "Mengupas diplomasi kemerdekaan, transparansi anggaran, ZEE, Pancasila Sila 5, tanda baca EYD V, silogisme sebagian/negasi, serta konflik peran tim dan keamanan data.",
+      "file": "paket-03.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-04",
+      "code": "Paket 04",
+      "title": "Demokrasi, HAM & Pemecahan Masalah",
+      "difficulty": "Menengah",
+      "tier": "master",
+      "series": 1,
+      "description": "Latihan integrasi bangsa, netralitas ASN dalam pemilu, UUD Pasal 23–28J (APBN, kehakiman, HAM), ide pokok paragraf, silogisme rantai, dan penanganan gangguan server.",
+      "file": "paket-04.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-05",
+      "code": "Paket 05",
+      "title": "Reformasi Birokrasi & Literasi Digital",
+      "difficulty": "Menengah",
+      "tier": "master",
+      "series": 1,
+      "description": "Memuat KAA & politik bebas aktif, UU ASN 20/2023 & whistleblowing, bela negara siber, UUD Pasal 29–37, ekuivalensi logika, serta pemanfaatan AI/otomasi etis.",
+      "file": "paket-05.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-06",
+      "code": "Paket 06",
+      "title": "HOTS Kebangsaan & Penalaran Induktif",
+      "difficulty": "Menengah",
+      "tier": "master",
+      "series": 1,
+      "description": "Menekankan nasionalisme inklusif, 9 nilai antikorupsi, kesiapsiagaan bencana, hierarki UU 12/2011, kohesi paragraf, induktif UMKM, serta layanan tanggap bencana.",
+      "file": "paket-06.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-07",
+      "code": "Paket 07",
+      "title": "Tantangan Globalisasi & Etika ASN",
+      "difficulty": "HOTS",
+      "tier": "master",
+      "series": 1,
+      "description": "Berisi moderasi beragama, LHKPN & gaya hidup sederhana, bela negara perbatasan, otonomi daerah & lembaga tinggi negara, serta integrasi data lintas instansi.",
+      "file": "paket-07.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-08",
+      "code": "Paket 08",
+      "title": "Evaluasi Kritis & Studi Kasus Lapangan",
+      "difficulty": "HOTS",
+      "tier": "master",
+      "series": 1,
+      "description": "Menghadirkan Deklarasi Djuanda, pengadaan transparan, amandemen UUD I–IV, penulisan gelar/akronim EYD V, silogisme kompleks, serta penanganan calo & TTE.",
+      "file": "paket-08.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-09",
+      "code": "Paket 09",
+      "title": "Prediksi HOTS SKD 2026 (Seri A)",
+      "difficulty": "Prediksi 2026",
+      "tier": "master",
+      "series": 1,
+      "description": "Simulasi HOTS ekonomi digital, BerAKHLAK, bela negara inovasi teknologi, penyuntingan naskah dinas, penalaran panjang, dan kolaborasi krisis antar-OPD.",
+      "file": "paket-09.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-10",
+      "code": "Paket 10",
+      "title": "Simulasi Final Prediksi HOTS 2026 (Seri B)",
+      "difficulty": "Prediksi 2026",
+      "tier": "master",
+      "series": 1,
+      "description": "Uji tuntas akhir mencakup diplomasi budaya Gen-Z, audit sistemik, bela negara multidimensi, penyuntingan menyeluruh EYD V, dan resiliensi target strategis.",
+      "file": "paket-10.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-11",
+      "code": "Paket 11",
+      "title": "Penguatan Konsep Inti: Nasionalisme, Numerik & Layanan Publik",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 2,
+      "description": "Seri 2 (Paket 11) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-11.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-12",
+      "code": "Paket 12",
+      "title": "Penguatan Konsep Inti: Integritas ASN, Silogisme & Jejaring Kerja",
+      "difficulty": "Prediksi 2026",
+      "tier": "latihan",
+      "series": 2,
+      "description": "Seri 2 (Paket 12) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-12.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-13",
+      "code": "Paket 13",
+      "title": "Penguatan Konsep Inti: Bela Negara, Deret Angka & Profesionalisme",
+      "difficulty": "Dasar",
+      "tier": "latihan",
+      "series": 2,
+      "description": "Seri 2 (Paket 13) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-13.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-14",
+      "code": "Paket 14",
+      "title": "Penguatan Konsep Inti: Konsensus Kebangsaan, Kuantitatif & TIK",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 2,
+      "description": "Seri 2 (Paket 14) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-14.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-15",
+      "code": "Paket 15",
+      "title": "Penguatan Konsep Inti: Bahasa Indonesia EYD V, Induktif & Sosial Budaya",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 2,
+      "description": "Seri 2 (Paket 15) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-15.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-16",
+      "code": "Paket 16",
+      "title": "Penguatan Konsep Inti: Tata Negara, Soal Cerita & Antiradikalisme",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 2,
+      "description": "Seri 2 (Paket 16) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-16.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-17",
+      "code": "Paket 17",
+      "title": "Penguatan Konsep Inti: Etika Birokrasi, Figural SVG & Analitis",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 2,
+      "description": "Seri 2 (Paket 17) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-17.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-18",
+      "code": "Paket 18",
+      "title": "Penguatan Konsep Inti: Reformasi Layanan, Pecahan & Kebangsaan",
+      "difficulty": "Prediksi 2026",
+      "tier": "latihan",
+      "series": 2,
+      "description": "Seri 2 (Paket 18) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-18.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-19",
+      "code": "Paket 19",
+      "title": "Penguatan Konsep Inti: Transformasi Digital, Matriks & Ketelitian",
+      "difficulty": "Dasar",
+      "tier": "latihan",
+      "series": 2,
+      "description": "Seri 2 (Paket 19) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-19.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-20",
+      "code": "Paket 20",
+      "title": "Penguatan Konsep Inti: Evaluasi Terpadu TWK, TIU & TKP",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 2,
+      "description": "Seri 2 (Paket 20) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-20.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-21",
+      "code": "Paket 21",
+      "title": "Eksplorasi Penalaran HOTS: Nasionalisme, Numerik & Layanan Publik",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 3,
+      "description": "Seri 3 (Paket 21) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-21.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-22",
+      "code": "Paket 22",
+      "title": "Eksplorasi Penalaran HOTS: Integritas ASN, Silogisme & Jejaring Kerja",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 3,
+      "description": "Seri 3 (Paket 22) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-22.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-23",
+      "code": "Paket 23",
+      "title": "Eksplorasi Penalaran HOTS: Bela Negara, Deret Angka & Profesionalisme",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 3,
+      "description": "Seri 3 (Paket 23) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-23.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-24",
+      "code": "Paket 24",
+      "title": "Eksplorasi Penalaran HOTS: Konsensus Kebangsaan, Kuantitatif & TIK",
+      "difficulty": "Prediksi 2026",
+      "tier": "latihan",
+      "series": 3,
+      "description": "Seri 3 (Paket 24) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-24.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-25",
+      "code": "Paket 25",
+      "title": "Eksplorasi Penalaran HOTS: Bahasa Indonesia EYD V, Induktif & Sosial Budaya",
+      "difficulty": "Dasar",
+      "tier": "latihan",
+      "series": 3,
+      "description": "Seri 3 (Paket 25) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-25.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-26",
+      "code": "Paket 26",
+      "title": "Eksplorasi Penalaran HOTS: Tata Negara, Soal Cerita & Antiradikalisme",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 3,
+      "description": "Seri 3 (Paket 26) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-26.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-27",
+      "code": "Paket 27",
+      "title": "Eksplorasi Penalaran HOTS: Etika Birokrasi, Figural SVG & Analitis",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 3,
+      "description": "Seri 3 (Paket 27) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-27.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-28",
+      "code": "Paket 28",
+      "title": "Eksplorasi Penalaran HOTS: Reformasi Layanan, Pecahan & Kebangsaan",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 3,
+      "description": "Seri 3 (Paket 28) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-28.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-29",
+      "code": "Paket 29",
+      "title": "Eksplorasi Penalaran HOTS: Transformasi Digital, Matriks & Ketelitian",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 3,
+      "description": "Seri 3 (Paket 29) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-29.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-30",
+      "code": "Paket 30",
+      "title": "Eksplorasi Penalaran HOTS: Evaluasi Terpadu TWK, TIU & TKP",
+      "difficulty": "Prediksi 2026",
+      "tier": "latihan",
+      "series": 3,
+      "description": "Seri 3 (Paket 30) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-30.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-31",
+      "code": "Paket 31",
+      "title": "Simulasi Ketepatan Waktu: Nasionalisme, Numerik & Layanan Publik",
+      "difficulty": "Dasar",
+      "tier": "latihan",
+      "series": 4,
+      "description": "Seri 4 (Paket 31) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-31.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-32",
+      "code": "Paket 32",
+      "title": "Simulasi Ketepatan Waktu: Integritas ASN, Silogisme & Jejaring Kerja",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 4,
+      "description": "Seri 4 (Paket 32) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-32.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-33",
+      "code": "Paket 33",
+      "title": "Simulasi Ketepatan Waktu: Bela Negara, Deret Angka & Profesionalisme",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 4,
+      "description": "Seri 4 (Paket 33) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-33.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-34",
+      "code": "Paket 34",
+      "title": "Simulasi Ketepatan Waktu: Konsensus Kebangsaan, Kuantitatif & TIK",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 4,
+      "description": "Seri 4 (Paket 34) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-34.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-35",
+      "code": "Paket 35",
+      "title": "Simulasi Ketepatan Waktu: Bahasa Indonesia EYD V, Induktif & Sosial Budaya",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 4,
+      "description": "Seri 4 (Paket 35) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-35.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-36",
+      "code": "Paket 36",
+      "title": "Simulasi Ketepatan Waktu: Tata Negara, Soal Cerita & Antiradikalisme",
+      "difficulty": "Prediksi 2026",
+      "tier": "latihan",
+      "series": 4,
+      "description": "Seri 4 (Paket 36) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-36.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-37",
+      "code": "Paket 37",
+      "title": "Simulasi Ketepatan Waktu: Etika Birokrasi, Figural SVG & Analitis",
+      "difficulty": "Dasar",
+      "tier": "latihan",
+      "series": 4,
+      "description": "Seri 4 (Paket 37) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-37.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-38",
+      "code": "Paket 38",
+      "title": "Simulasi Ketepatan Waktu: Reformasi Layanan, Pecahan & Kebangsaan",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 4,
+      "description": "Seri 4 (Paket 38) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-38.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-39",
+      "code": "Paket 39",
+      "title": "Simulasi Ketepatan Waktu: Transformasi Digital, Matriks & Ketelitian",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 4,
+      "description": "Seri 4 (Paket 39) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-39.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-40",
+      "code": "Paket 40",
+      "title": "Simulasi Ketepatan Waktu: Evaluasi Terpadu TWK, TIU & TKP",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 4,
+      "description": "Seri 4 (Paket 40) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-40.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-41",
+      "code": "Paket 41",
+      "title": "Pemantapan Tengah Program: Nasionalisme, Numerik & Layanan Publik",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 5,
+      "description": "Seri 5 (Paket 41) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-41.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-42",
+      "code": "Paket 42",
+      "title": "Pemantapan Tengah Program: Integritas ASN, Silogisme & Jejaring Kerja",
+      "difficulty": "Prediksi 2026",
+      "tier": "latihan",
+      "series": 5,
+      "description": "Seri 5 (Paket 42) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-42.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-43",
+      "code": "Paket 43",
+      "title": "Pemantapan Tengah Program: Bela Negara, Deret Angka & Profesionalisme",
+      "difficulty": "Dasar",
+      "tier": "latihan",
+      "series": 5,
+      "description": "Seri 5 (Paket 43) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-43.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-44",
+      "code": "Paket 44",
+      "title": "Pemantapan Tengah Program: Konsensus Kebangsaan, Kuantitatif & TIK",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 5,
+      "description": "Seri 5 (Paket 44) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-44.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-45",
+      "code": "Paket 45",
+      "title": "Pemantapan Tengah Program: Bahasa Indonesia EYD V, Induktif & Sosial Budaya",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 5,
+      "description": "Seri 5 (Paket 45) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-45.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-46",
+      "code": "Paket 46",
+      "title": "Pemantapan Tengah Program: Tata Negara, Soal Cerita & Antiradikalisme",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 5,
+      "description": "Seri 5 (Paket 46) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-46.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-47",
+      "code": "Paket 47",
+      "title": "Pemantapan Tengah Program: Etika Birokrasi, Figural SVG & Analitis",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 5,
+      "description": "Seri 5 (Paket 47) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-47.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-48",
+      "code": "Paket 48",
+      "title": "Pemantapan Tengah Program: Reformasi Layanan, Pecahan & Kebangsaan",
+      "difficulty": "Prediksi 2026",
+      "tier": "latihan",
+      "series": 5,
+      "description": "Seri 5 (Paket 48) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-48.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-49",
+      "code": "Paket 49",
+      "title": "Pemantapan Tengah Program: Transformasi Digital, Matriks & Ketelitian",
+      "difficulty": "Dasar",
+      "tier": "latihan",
+      "series": 5,
+      "description": "Seri 5 (Paket 49) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-49.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-50",
+      "code": "Paket 50",
+      "title": "Pemantapan Tengah Program: Evaluasi Terpadu TWK, TIU & TKP",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 5,
+      "description": "Seri 5 (Paket 50) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-50.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-51",
+      "code": "Paket 51",
+      "title": "Latihan Intensif Lintas Materi: Nasionalisme, Numerik & Layanan Publik",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 6,
+      "description": "Seri 6 (Paket 51) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-51.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-52",
+      "code": "Paket 52",
+      "title": "Latihan Intensif Lintas Materi: Integritas ASN, Silogisme & Jejaring Kerja",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 6,
+      "description": "Seri 6 (Paket 52) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-52.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-53",
+      "code": "Paket 53",
+      "title": "Latihan Intensif Lintas Materi: Bela Negara, Deret Angka & Profesionalisme",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 6,
+      "description": "Seri 6 (Paket 53) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-53.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-54",
+      "code": "Paket 54",
+      "title": "Latihan Intensif Lintas Materi: Konsensus Kebangsaan, Kuantitatif & TIK",
+      "difficulty": "Prediksi 2026",
+      "tier": "latihan",
+      "series": 6,
+      "description": "Seri 6 (Paket 54) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-54.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-55",
+      "code": "Paket 55",
+      "title": "Latihan Intensif Lintas Materi: Bahasa Indonesia EYD V, Induktif & Sosial Budaya",
+      "difficulty": "Dasar",
+      "tier": "latihan",
+      "series": 6,
+      "description": "Seri 6 (Paket 55) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-55.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-56",
+      "code": "Paket 56",
+      "title": "Latihan Intensif Lintas Materi: Tata Negara, Soal Cerita & Antiradikalisme",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 6,
+      "description": "Seri 6 (Paket 56) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-56.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-57",
+      "code": "Paket 57",
+      "title": "Latihan Intensif Lintas Materi: Etika Birokrasi, Figural SVG & Analitis",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 6,
+      "description": "Seri 6 (Paket 57) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-57.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-58",
+      "code": "Paket 58",
+      "title": "Latihan Intensif Lintas Materi: Reformasi Layanan, Pecahan & Kebangsaan",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 6,
+      "description": "Seri 6 (Paket 58) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-58.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-59",
+      "code": "Paket 59",
+      "title": "Latihan Intensif Lintas Materi: Transformasi Digital, Matriks & Ketelitian",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 6,
+      "description": "Seri 6 (Paket 59) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-59.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-60",
+      "code": "Paket 60",
+      "title": "Latihan Intensif Lintas Materi: Evaluasi Terpadu TWK, TIU & TKP",
+      "difficulty": "Prediksi 2026",
+      "tier": "latihan",
+      "series": 6,
+      "description": "Seri 6 (Paket 60) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-60.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-61",
+      "code": "Paket 61",
+      "title": "Uji Ketahanan Berpikir Kritis: Nasionalisme, Numerik & Layanan Publik",
+      "difficulty": "Dasar",
+      "tier": "latihan",
+      "series": 7,
+      "description": "Seri 7 (Paket 61) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-61.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-62",
+      "code": "Paket 62",
+      "title": "Uji Ketahanan Berpikir Kritis: Integritas ASN, Silogisme & Jejaring Kerja",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 7,
+      "description": "Seri 7 (Paket 62) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-62.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-63",
+      "code": "Paket 63",
+      "title": "Uji Ketahanan Berpikir Kritis: Bela Negara, Deret Angka & Profesionalisme",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 7,
+      "description": "Seri 7 (Paket 63) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-63.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-64",
+      "code": "Paket 64",
+      "title": "Uji Ketahanan Berpikir Kritis: Konsensus Kebangsaan, Kuantitatif & TIK",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 7,
+      "description": "Seri 7 (Paket 64) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-64.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-65",
+      "code": "Paket 65",
+      "title": "Uji Ketahanan Berpikir Kritis: Bahasa Indonesia EYD V, Induktif & Sosial Budaya",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 7,
+      "description": "Seri 7 (Paket 65) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-65.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-66",
+      "code": "Paket 66",
+      "title": "Uji Ketahanan Berpikir Kritis: Tata Negara, Soal Cerita & Antiradikalisme",
+      "difficulty": "Prediksi 2026",
+      "tier": "latihan",
+      "series": 7,
+      "description": "Seri 7 (Paket 66) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-66.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-67",
+      "code": "Paket 67",
+      "title": "Uji Ketahanan Berpikir Kritis: Etika Birokrasi, Figural SVG & Analitis",
+      "difficulty": "Dasar",
+      "tier": "latihan",
+      "series": 7,
+      "description": "Seri 7 (Paket 67) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-67.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-68",
+      "code": "Paket 68",
+      "title": "Uji Ketahanan Berpikir Kritis: Reformasi Layanan, Pecahan & Kebangsaan",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 7,
+      "description": "Seri 7 (Paket 68) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-68.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-69",
+      "code": "Paket 69",
+      "title": "Uji Ketahanan Berpikir Kritis: Transformasi Digital, Matriks & Ketelitian",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 7,
+      "description": "Seri 7 (Paket 69) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-69.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-70",
+      "code": "Paket 70",
+      "title": "Uji Ketahanan Berpikir Kritis: Evaluasi Terpadu TWK, TIU & TKP",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 7,
+      "description": "Seri 7 (Paket 70) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-70.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-71",
+      "code": "Paket 71",
+      "title": "Simulasi Standar CAT BKN: Nasionalisme, Numerik & Layanan Publik",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 8,
+      "description": "Seri 8 (Paket 71) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-71.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-72",
+      "code": "Paket 72",
+      "title": "Simulasi Standar CAT BKN: Integritas ASN, Silogisme & Jejaring Kerja",
+      "difficulty": "Prediksi 2026",
+      "tier": "latihan",
+      "series": 8,
+      "description": "Seri 8 (Paket 72) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-72.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-73",
+      "code": "Paket 73",
+      "title": "Simulasi Standar CAT BKN: Bela Negara, Deret Angka & Profesionalisme",
+      "difficulty": "Dasar",
+      "tier": "latihan",
+      "series": 8,
+      "description": "Seri 8 (Paket 73) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-73.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-74",
+      "code": "Paket 74",
+      "title": "Simulasi Standar CAT BKN: Konsensus Kebangsaan, Kuantitatif & TIK",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 8,
+      "description": "Seri 8 (Paket 74) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-74.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-75",
+      "code": "Paket 75",
+      "title": "Simulasi Standar CAT BKN: Bahasa Indonesia EYD V, Induktif & Sosial Budaya",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 8,
+      "description": "Seri 8 (Paket 75) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-75.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-76",
+      "code": "Paket 76",
+      "title": "Simulasi Standar CAT BKN: Tata Negara, Soal Cerita & Antiradikalisme",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 8,
+      "description": "Seri 8 (Paket 76) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-76.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-77",
+      "code": "Paket 77",
+      "title": "Simulasi Standar CAT BKN: Etika Birokrasi, Figural SVG & Analitis",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 8,
+      "description": "Seri 8 (Paket 77) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-77.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-78",
+      "code": "Paket 78",
+      "title": "Simulasi Standar CAT BKN: Reformasi Layanan, Pecahan & Kebangsaan",
+      "difficulty": "Prediksi 2026",
+      "tier": "latihan",
+      "series": 8,
+      "description": "Seri 8 (Paket 78) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-78.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-79",
+      "code": "Paket 79",
+      "title": "Simulasi Standar CAT BKN: Transformasi Digital, Matriks & Ketelitian",
+      "difficulty": "Dasar",
+      "tier": "latihan",
+      "series": 8,
+      "description": "Seri 8 (Paket 79) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-79.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-80",
+      "code": "Paket 80",
+      "title": "Simulasi Standar CAT BKN: Evaluasi Terpadu TWK, TIU & TKP",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 8,
+      "description": "Seri 8 (Paket 80) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-80.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-81",
+      "code": "Paket 81",
+      "title": "Gladi Pra-Final SKD 2026: Nasionalisme, Numerik & Layanan Publik",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 9,
+      "description": "Seri 9 (Paket 81) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-81.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-82",
+      "code": "Paket 82",
+      "title": "Gladi Pra-Final SKD 2026: Integritas ASN, Silogisme & Jejaring Kerja",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 9,
+      "description": "Seri 9 (Paket 82) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-82.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-83",
+      "code": "Paket 83",
+      "title": "Gladi Pra-Final SKD 2026: Bela Negara, Deret Angka & Profesionalisme",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 9,
+      "description": "Seri 9 (Paket 83) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-83.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-84",
+      "code": "Paket 84",
+      "title": "Gladi Pra-Final SKD 2026: Konsensus Kebangsaan, Kuantitatif & TIK",
+      "difficulty": "Prediksi 2026",
+      "tier": "latihan",
+      "series": 9,
+      "description": "Seri 9 (Paket 84) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-84.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-85",
+      "code": "Paket 85",
+      "title": "Gladi Pra-Final SKD 2026: Bahasa Indonesia EYD V, Induktif & Sosial Budaya",
+      "difficulty": "Dasar",
+      "tier": "latihan",
+      "series": 9,
+      "description": "Seri 9 (Paket 85) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-85.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-86",
+      "code": "Paket 86",
+      "title": "Gladi Pra-Final SKD 2026: Tata Negara, Soal Cerita & Antiradikalisme",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 9,
+      "description": "Seri 9 (Paket 86) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-86.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-87",
+      "code": "Paket 87",
+      "title": "Gladi Pra-Final SKD 2026: Etika Birokrasi, Figural SVG & Analitis",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 9,
+      "description": "Seri 9 (Paket 87) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-87.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-88",
+      "code": "Paket 88",
+      "title": "Gladi Pra-Final SKD 2026: Reformasi Layanan, Pecahan & Kebangsaan",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 9,
+      "description": "Seri 9 (Paket 88) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-88.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-89",
+      "code": "Paket 89",
+      "title": "Gladi Pra-Final SKD 2026: Transformasi Digital, Matriks & Ketelitian",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 9,
+      "description": "Seri 9 (Paket 89) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-89.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-90",
+      "code": "Paket 90",
+      "title": "Gladi Pra-Final SKD 2026: Evaluasi Terpadu TWK, TIU & TKP",
+      "difficulty": "Prediksi 2026",
+      "tier": "latihan",
+      "series": 9,
+      "description": "Seri 9 (Paket 90) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-90.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-91",
+      "code": "Paket 91",
+      "title": "Tantangan Final 100 Paket: Nasionalisme, Numerik & Layanan Publik",
+      "difficulty": "Dasar",
+      "tier": "latihan",
+      "series": 10,
+      "description": "Seri 10 (Paket 91) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-91.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-92",
+      "code": "Paket 92",
+      "title": "Tantangan Final 100 Paket: Integritas ASN, Silogisme & Jejaring Kerja",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 10,
+      "description": "Seri 10 (Paket 92) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-92.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-93",
+      "code": "Paket 93",
+      "title": "Tantangan Final 100 Paket: Bela Negara, Deret Angka & Profesionalisme",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 10,
+      "description": "Seri 10 (Paket 93) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-93.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-94",
+      "code": "Paket 94",
+      "title": "Tantangan Final 100 Paket: Konsensus Kebangsaan, Kuantitatif & TIK",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 10,
+      "description": "Seri 10 (Paket 94) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-94.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-95",
+      "code": "Paket 95",
+      "title": "Tantangan Final 100 Paket: Bahasa Indonesia EYD V, Induktif & Sosial Budaya",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 10,
+      "description": "Seri 10 (Paket 95) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-95.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-96",
+      "code": "Paket 96",
+      "title": "Tantangan Final 100 Paket: Tata Negara, Soal Cerita & Antiradikalisme",
+      "difficulty": "Prediksi 2026",
+      "tier": "latihan",
+      "series": 10,
+      "description": "Seri 10 (Paket 96) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-96.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-97",
+      "code": "Paket 97",
+      "title": "Tantangan Final 100 Paket: Etika Birokrasi, Figural SVG & Analitis",
+      "difficulty": "Dasar",
+      "tier": "latihan",
+      "series": 10,
+      "description": "Seri 10 (Paket 97) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-97.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-98",
+      "code": "Paket 98",
+      "title": "Tantangan Final 100 Paket: Reformasi Layanan, Pecahan & Kebangsaan",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 10,
+      "description": "Seri 10 (Paket 98) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-98.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-99",
+      "code": "Paket 99",
+      "title": "Tantangan Final 100 Paket: Transformasi Digital, Matriks & Ketelitian",
+      "difficulty": "Menengah",
+      "tier": "latihan",
+      "series": 10,
+      "description": "Seri 10 (Paket 99) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-99.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    },
+    {
+      "id": "paket-100",
+      "code": "Paket 100",
+      "title": "Tantangan Final 100 Paket: Evaluasi Terpadu TWK, TIU & TKP",
+      "difficulty": "HOTS",
+      "tier": "latihan",
+      "series": 10,
+      "description": "Seri 10 (Paket 100) memuat 20 soal TIU Numerik baru (termasuk Estimasi, Perkalian Sama, Kelengkapan Data, Tabel Pola & Optimalisasi), 5 Figural SVG, Penalaran Memperkuat/Memperlemah Argumen, serta TWK & TKP terkurasi KepmenPANRB No. 674/2026.",
+      "file": "paket-100.json",
+      "durationMinutes": 100,
+      "counts": {
+        "TWK": 30,
+        "TIU": 35,
+        "TKP": 45,
+        "total": 110
+      }
+    }
+  ]
+}

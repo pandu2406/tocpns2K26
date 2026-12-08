@@ -1,0 +1,10 @@
+raw/
+scripts/
+deploy/
+.git/
+start.bat
+*.md
+.gitignore
+.gitattributes
+data/tryout_history.json
+data/*.tmp.*

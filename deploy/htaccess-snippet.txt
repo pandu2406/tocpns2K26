@@ -1,0 +1,6 @@
+# Tambahkan di file .htaccess root public_html maulanapandudinata.com (Apache dengan mod_proxy & mod_proxy_http aktif)
+# Ganti <USERNAME_HF> dengan username Hugging Face Anda.
+
+RewriteEngine On
+RewriteRule ^tryoutcpns2026$ /tryoutcpns2026/ [R=302,L]
+RewriteRule ^tryoutcpns2026/(.*)$ https://<USERNAME_HF>-tryoutcpns2026.hf.space/tryoutcpns2026/$1 [P,L]
