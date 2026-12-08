@@ -303,11 +303,26 @@ async function initGitHubRepos() {
   renderRepos();
 }
 
+function initThesisTabs() {
+  const buttons = document.querySelectorAll("[data-thesis-tab]");
+  const panels = document.querySelectorAll("[data-thesis-panel]");
+  if (buttons.length === 0 || panels.length === 0) return;
+
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const target = btn.dataset.thesisTab;
+      buttons.forEach((b) => b.classList.toggle("active", b === btn));
+      panels.forEach((p) => p.classList.toggle("active", p.dataset.thesisPanel === target));
+    });
+  });
+}
+
 initTheme();
 initMobileNav();
 initAvatarFallback();
 initRoleRotator();
 initProjectFilter();
+initThesisTabs();
 initCopyButtons();
 initRevealAnimations();
 initGitHubRepos();

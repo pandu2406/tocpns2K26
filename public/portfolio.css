@@ -1039,6 +1039,150 @@ input {
   gap: 1.2rem;
 }
 
+/* Thesis / Skripsi Spotlight */
+.thesis-spotlight {
+  margin-top: 1.25rem;
+  background: linear-gradient(135deg, rgba(34, 211, 238, 0.08), rgba(16, 185, 129, 0.05)),
+    var(--bg-card);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  padding: 1.55rem 1.7rem;
+}
+
+.thesis-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.thesis-header h3 {
+  margin: 0.35rem 0 0.25rem;
+  font-size: 1.2rem;
+}
+
+.thesis-score-pill {
+  text-align: right;
+  padding: 0.65rem 0.95rem;
+  border-radius: var(--radius-md);
+  background: var(--emerald-soft);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+.thesis-score-pill strong {
+  display: block;
+  font-size: 1.35rem;
+  line-height: 1.1;
+  color: var(--accent-2);
+}
+
+.thesis-score-pill span {
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.thesis-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.1rem;
+}
+
+.thesis-panel {
+  display: none;
+}
+
+.thesis-panel.active {
+  display: block;
+}
+
+.thesis-two-col {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.thesis-mini-box {
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.1rem;
+}
+
+.thesis-mini-box h4 {
+  margin: 0 0 0.45rem;
+  font-size: 0.92rem;
+  color: var(--accent);
+}
+
+.thesis-mini-box p,
+.thesis-mini-box li {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.thesis-mini-box ul {
+  margin: 0.25rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.agree-bars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.25rem;
+}
+
+.agree-item-top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  margin-bottom: 0.3rem;
+}
+
+.agree-item-top span:last-child {
+  font-family: var(--font-mono);
+  color: var(--accent-2);
+}
+
+.agree-track {
+  position: relative;
+  height: 9px;
+  border-radius: 999px;
+  background: var(--bg-soft);
+  border: 1px solid var(--border);
+  overflow: hidden;
+}
+
+.agree-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-2));
+}
+
+.agree-threshold {
+  position: absolute;
+  left: 70%;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: rgba(245, 158, 11, 0.85);
+}
+
+@media (max-width: 760px) {
+  .thesis-two-col,
+  .agree-bars {
+    grid-template-columns: 1fr;
+  }
+
+  .thesis-score-pill {
+    text-align: left;
+  }
+}
+
 /* Contact & Footer */
 .contact-box {
   background: linear-gradient(135deg, rgba(34, 211, 238, 0.1), rgba(16, 185, 129, 0.08)),
