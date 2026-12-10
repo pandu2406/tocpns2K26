@@ -54,19 +54,21 @@ def render_table_3col_svg(rows):
         f'<line x1="133" y1="10" x2="133" y2="{h - 10}" stroke="#cbd5e1" stroke-width="1.4"/>',
         f'<line x1="257" y1="10" x2="257" y2="{h - 10}" stroke="#cbd5e1" stroke-width="1.4"/>',
     ]
+    x_boxes = [(20, 72), (143, 195), (266, 318)]
     for idx, (c1, c2, c3) in enumerate(rows):
         y0 = 10 + head_h + idx * row_h
         cy = y0 + 25
         bg = "#f8fafc" if idx % 2 == 1 else "#ffffff"
         parts.append(f'<rect x="11" y="{y0}" width="{w - 22}" height="{row_h}" fill="{bg}" opacity="0.75"/>')
         parts.append(f'<line x1="10" y1="{y0}" x2="{w - 10}" y2="{y0}" stroke="#cbd5e1" stroke-width="1.2"/>')
-        parts.append(f'<text x="72" y="{cy}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0f172a">{c1}</text>')
-        parts.append(f'<text x="195" y="{cy}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="600" fill="#0f172a">{c2}</text>')
-        if str(c3) == "x":
-            parts.append(f'<rect x="266" y="{y0 + 4}" width="104" height="{row_h - 8}" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
-            parts.append(f'<text x="318" y="{cy}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800" font-style="italic" fill="#b45309">x</text>')
-        else:
-            parts.append(f'<text x="318" y="{cy}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="700" fill="#0f172a">{c3}</text>')
+        for col_idx, val in enumerate((c1, c2, c3)):
+            bx, cx = x_boxes[col_idx]
+            if str(val) == "x":
+                parts.append(f'<rect x="{bx}" y="{y0 + 4}" width="104" height="{row_h - 8}" rx="6" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.5"/>')
+                parts.append(f'<text x="{cx}" y="{cy}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="17" font-weight="800" font-style="italic" fill="#b45309">x</text>')
+            else:
+                fw = "700" if col_idx == 2 else "600"
+                parts.append(f'<text x="{cx}" y="{cy}" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif" font-size="16" font-weight="{fw}" fill="#0f172a">{val}</text>')
     return f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 {w} {h}" class="fig-prompt-svg fig-table">{"".join(parts)}</svg>'
 
 
@@ -550,37 +552,47 @@ ARGUMEN_POOL = [
     ),
 ]
 
+try:
+    from hots_tiu_verbal_bank import HOTS_ARGUMEN_EXTRA as _HOTS_ARGUMEN_EXTRA
+    for _hq in _HOTS_ARGUMEN_EXTRA:
+        ARGUMEN_POOL.append(_arg_item(
+            _hq["soal"],
+            [_hq["opsi"][_l] for _l in LETTERS],
+            LETTERS.index(_hq["kunci"]),
+            _hq["pembahasan"],
+        ))
+except ImportError:
+    pass
+
 
 # =========================================================
-# 3. 7 GENERATORS SOAL HOTS BARU (TIU 2026)
+# 3. 7 GENERATORS SOAL HOTS BARU (TIU 2026 - LEVEL PRO)
 # =========================================================
 
 def gen_estimasi_pecahan(rng, seen_stems):
-    """Tipe Gambar 2 & 5: Estimasi terdekat dari (A x B) / C."""
-    for _ in range(400):
-        step = rng.choice([10, 20, 50, 100])
+    """Estimasi pecahan HOTS berjarak opsi ketat (A x B) / C."""
+    for _ in range(600):
+        step = rng.choice([5, 10, 20, 25, 40])
         target_pos = rng.randint(0, 4)
-        base_mult = rng.randint(4, 18) if step == 100 else rng.randint(6, 25)
+        base_mult = rng.randint(8, 34)
         ans_val = base_mult * step
         start_val = ans_val - target_pos * step
         if start_val <= step:
             continue
 
-        # Pick C in 13..89, and (A, B) so exact = (A*B)/C is near ans_val, not exact whole mult of step
-        c = rng.choice([17, 19, 21, 23, 27, 29, 31, 37, 41, 43, 47, 51, 59, 61, 67, 71, 79, 81, 83, 89])
+        c = rng.choice([17, 19, 23, 27, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97])
         target_prod = ans_val * c
-        b_approx = max(18, min(95, int(math.sqrt(target_prod / rng.uniform(4.5, 11.0)))))
-        b = b_approx + rng.choice([-3, -2, -1, 1, 2, 3])
-        if b < 15 or math.gcd(b, c) == c:
+        b_approx = max(23, min(145, int(math.sqrt(target_prod / rng.uniform(3.2, 12.0)))))
+        b = b_approx + rng.choice([-4, -3, -2, -1, 1, 2, 3, 4])
+        if b < 19 or math.gcd(b, c) == c:
             continue
-        a = int(round(target_prod / b))
-        a += rng.choice([-4, -3, -2, -1, 1, 2, 3, 4])
-        if a <= b or a < 100 or a > 999:
+        a = int(round(target_prod / b)) + rng.choice([-5, -3, -2, -1, 1, 2, 3, 5])
+        if a <= b or a < 115 or a > 998:
             continue
 
         exact = Fraction(a * b, c)
         err = abs(float(exact) - ans_val)
-        if err > 0.30 * step or exact == ans_val:
+        if err > 0.18 * step or exact == ans_val:
             continue
 
         key_sig = f"ESTIMASI|{a}|{b}|{c}"
@@ -594,14 +606,12 @@ def gen_estimasi_pecahan(rng, seen_stems):
         opsi = {LETTERS[i]: opts_str[i] for i in range(5)}
         kunci = LETTERS[opts_vals.index(ans_val)]
 
-        # Approximated clean numbers for explanation
         b_round = round(b / 5) * 5 or b
         c_round = round(c / 5) * 5 or c
         approx_f = float(exact)
-
         soal = rng.choice([
-            "Estimasi terdekat dari perhitungan pecahan berikut adalah ...",
-            "Hasil yang paling mendekati dari operasi hitung berikut adalah ...",
+            "Estimasi yang paling mendekati nilai operasi pecahan di bawah ini adalah ...",
+            "Hasil pembulatan paling akurat dari perhitungan pecahan berikut adalah ...",
         ])
         return {
             "subtest": "TIU",
@@ -612,12 +622,12 @@ def gen_estimasi_pecahan(rng, seen_stems):
             "kunci": kunci,
             "skor": None,
             "pembahasan": (
-                f"Gunakan metode pembulatan cepat:\n"
+                f"Sederhanakan dengan faktor pendekatan terdekat:\n"
                 f"• ({a} × {b}) / {c} ≈ ({round(a, -1)} × {b_round}) / {c_round}\n"
                 f"• Nilai eksak = {a * b:,} / {c} ≈ {approx_f:,.2f}\n"
-                f"Bilangan pada pilihan yang paling dekat dengan {approx_f:,.2f} adalah {ans_str}."
+                f"Karena berjarak opsi ketat (±{step}), pilihan terdekat yang paling akurat adalah {ans_str}."
             ).replace(",", "."),
-            "sumber": "Soal Orisinal Terverifikasi Python (Tipe Estimasi Cepat Viracun / SKD 2026 & CAT BKN)",
+            "sumber": "Soal Orisinal Terverifikasi Python (HOTS Estimasi Cepat SKD 2026 & CAT BKN)",
             "sumberLinks": [
                 {"label": "Portal CAT BKN", "url": "https://cat.bkn.go.id"},
                 {"label": "SmartCASN", "url": "https://smartcasn.com"},
@@ -627,42 +637,54 @@ def gen_estimasi_pecahan(rng, seen_stems):
 
 
 def gen_pasangan_perkalian_sama(rng, seen_stems):
-    """Tipe Gambar 4 (Latsolia): Pasangan perkalian yang hasilnya SAMA?"""
-    for _ in range(500):
-        # Build 4 prime/small factors p*q*r*s -> group 1: (p*q) x (r*s), group 2: (p*r) x (q*s)
-        f = [rng.randint(2, 9) for _ in range(4)]
+    """HOTS Pasangan perkalian identik dengan jebakan digit satuan kembar pada pengecoh."""
+    for _ in range(700):
+        f = [rng.randint(2, 11) for _ in range(4)]
         a1, b1 = f[0] * f[1], f[2] * f[3]
         a2, b2 = f[0] * f[2], f[1] * f[3]
-        if min(a1, b1, a2, b2) < 12 or max(a1, b1, a2, b2) > 96:
+        if min(a1, b1, a2, b2) < 14 or max(a1, b1, a2, b2) > 98:
             continue
         if {a1, b1} == {a2, b2}:
             continue
         prod_ans = a1 * b1
         assert prod_ans == a2 * b2
+        ans_last = prod_ans % 10
 
         correct_pair = f"{a1} × {b1} dan {a2} × {b2}"
-        # Sort normalized signature so unordered duplicates don't occur
         sig_pairs = tuple(sorted([(min(a1, b1), max(a1, b1)), (min(a2, b2), max(a2, b2))]))
         key_sig = f"MULPAIR|{sig_pairs}"
         if key_sig in seen_stems:
             continue
 
-        # Generate 4 strictly unequal distractor pairs (mix close products & matching last digits)
+        # Build distractors with SAME last digits & close product (~10%) so naive unit-digit check fails
         distractors = []
         used_texts = {correct_pair}
-        for attempt in range(80):
-            da1 = max(12, min(95, a1 + rng.choice([-6, -4, -2, 2, 4, 6])))
-            db1 = max(12, min(95, b1 + rng.choice([-5, -3, -1, 1, 3, 5])))
-            da2 = max(12, min(95, a2 + rng.choice([-6, -4, -2, 2, 4, 6])))
-            # Pick db2 near da1*db1/da2 so products look deceivingly close
-            db2_approx = int(round((da1 * db1) / da2))
-            db2 = max(12, min(95, db2_approx + rng.choice([-2, -1, 1, 2])))
-            if da1 * db1 == da2 * db2:
-                continue
-            cand = f"{da1} × {db1} dan {da2} × {db2}"
-            if cand not in used_texts:
-                used_texts.add(cand)
-                distractors.append((cand, da1, db1, da2, db2))
+        for match_last_only in (True, False):
+            for _att in range(180):
+                da1 = max(14, min(98, a1 + rng.choice([-8, -5, -4, -3, -2, 2, 3, 4, 5, 8])))
+                # Adjust db1 in small steps to match unit digit if requested
+                db1_base = max(14, min(98, int(round(prod_ans / da1))))
+                db1_cands = [db1_base + d for d in range(-6, 7) if 14 <= db1_base + d <= 98]
+                rng.shuffle(db1_cands)
+                db1 = next((c for c in db1_cands if not match_last_only or (da1 * c) % 10 == ans_last), None)
+                if db1 is None:
+                    continue
+
+                da2 = max(14, min(98, a2 + rng.choice([-7, -5, -3, -2, 2, 3, 5, 7])))
+                db2_base = max(14, min(98, int(round(prod_ans / da2))))
+                db2_cands = [db2_base + d for d in range(-6, 7) if 14 <= db2_base + d <= 98]
+                rng.shuffle(db2_cands)
+                db2 = next((c for c in db2_cands if (da2 * c) != (da1 * db1) and (not match_last_only or (da2 * c) % 10 == ans_last)), None)
+                if db2 is None:
+                    continue
+                if abs(da1 * db1 - prod_ans) > max(80, int(0.14 * prod_ans)):
+                    continue
+                cand = f"{da1} × {db1} dan {da2} × {db2}"
+                if cand not in used_texts:
+                    used_texts.add(cand)
+                    distractors.append(cand)
+                if len(distractors) == 4:
+                    break
             if len(distractors) == 4:
                 break
 
@@ -670,23 +692,22 @@ def gen_pasangan_perkalian_sama(rng, seen_stems):
             continue
 
         seen_stems.add(key_sig)
-        dist_strs = [d[0] for d in distractors]
-        opsi, kunci = pack_opts(correct_pair, dist_strs, rng)
+        opsi, kunci = pack_opts(correct_pair, distractors, rng)
         return {
             "subtest": "TIU",
             "kategori": "Numerik - Berhitung",
-            "soal": "Manakah di antara pasangan perkalian berikut yang memiliki hasil SAMA?",
+            "soal": "Manakah di antara pasangan perkalian berikut yang memiliki hasil SAMA (jangan terkecoh digit satuan yang kembar)?",
             "svg": None,
             "opsi": opsi,
             "kunci": kunci,
             "skor": None,
             "pembahasan": (
-                f"Tidak perlu mengalikan seluruh opsi satu per satu; gunakan cek digit satuan atau pemfaktoran:\n"
+                f"Karena sebagian pengecoh sengaja dibuat berdigit satuan sama ({ans_last}), lakukan dekomposisi faktor prima/perkalian cepat:\n"
                 f"• Pada pilihan {kunci}: {a1} × {b1} = ({f[0]}×{f[1]}) × ({f[2]}×{f[3]}) dan "
                 f"{a2} × {b2} = ({f[0]}×{f[2]}) × ({f[1]}×{f[3]}).\n"
-                f"• Keduanya bernilai sama persis yaitu {fmt_int_id(prod_ans)}, sedangkan keempat pasangan lain memiliki hasil berbeda."
+                f"• Keduanya menghasilkan nilai eksak identik {fmt_int_id(prod_ans)}."
             ),
-            "sumber": "Soal Orisinal Terverifikasi Python (Tipe Hitung Cepat Latsolia / SKD 2026 & CAT BKN)",
+            "sumber": "Soal Orisinal Terverifikasi Python (HOTS Hitung Cepat SKD 2026 & CAT BKN)",
             "sumberLinks": [
                 {"label": "Portal CAT BKN", "url": "https://cat.bkn.go.id"},
                 {"label": "SmartCASN", "url": "https://smartcasn.com"},
@@ -705,123 +726,146 @@ DATA_SUFFICIENCY_OPTS = [
 
 
 def gen_kelengkapan_data(pkg_idx, rng, seen_stems):
-    """Tipe Gambar 3: Soal Kelengkapan Data (Pernyataan (1) & (2))."""
-    target_case = (pkg_idx - 1) % 5  # Evenly balances all 5 DS cases across 100 packages!
+    """Kelengkapan Data HOTS (kuadrat/tanda, nilai mutlak, ketaksamaan, akar rangkap, persamaan dependen)."""
+    target_case = (pkg_idx - 1) % 5
 
-    for _ in range(300):
+    for _ in range(400):
         variant = rng.randint(0, 2)
         if target_case == 0:
             # (1) saja cukup
-            a = rng.randint(2, 8)
-            x_val = rng.randint(4, 24)
-            rhs1 = a * x_val
-            y_val = rng.randint(3, 18)
-            rhs2 = x_val + y_val
+            k = rng.randint(2, 9)
             if variant == 0:
-                q_line = "Berapakah nilai x?"
-                s1 = f"{a}x = {rhs1}"
-                s2 = f"x + y = {rhs2}"
-                expl = f"Dari (1), x = {rhs1}/{a} = {x_val} (cukup). Dari (2) saja, ada dua variabel (x dan y) sehingga nilai x tidak tunggal (tidak cukup)."
+                shift = rng.randint(-4, 4)
+                val = k ** 3
+                q_line = f"Apakah bilangan real x bernilai lebih besar daripada {shift}?"
+                s1 = f"(x - ({shift}))³ = {val}" if shift < 0 else f"(x - {shift})³ = {val}"
+                s2 = f"(x - ({shift}))² = {k * k}" if shift < 0 else f"(x - {shift})² = {k * k}"
+                expl = f"Pangkat ganjil pada (1) memberi x - ({shift}) = {k} → x = {shift + k} > {shift} secara tunggal (cukup). Pangkat genap pada (2) memberi dua solusi ({shift + k} atau {shift - k}), tidak tunggal."
             elif variant == 1:
-                q_line = "Berapakah usia Andi saat ini?"
-                s1 = f"{a} kali usia Andi adalah {rhs1} tahun"
-                s2 = f"Jumlah usia Andi dan Budi adalah {rhs2} tahun"
-                expl = f"Dari (1), usia Andi = {rhs1}/{a} = {x_val} tahun (cukup). Dari (2), usia Budi belum diketahui (tidak cukup)."
+                m = rng.randint(3, 9)
+                n_cnt = rng.randint(4, 7)
+                r1 = rng.randint(60, 80)
+                r2 = rng.randint(75, 95)
+                if r1 == r2:
+                    continue
+                total_avg = (m * r1 + n_cnt * r2)
+                q_line = f"Berapakah rata-rata nilai gabungan {m + n_cnt} peserta seleksi?"
+                s1 = f"Rata-rata {m} peserta pertama adalah {r1} dan rata-rata {n_cnt} peserta sisanya adalah {r2}"
+                s2 = f"Nilai tertinggi kelompok gabungan adalah {r2 + 4} sedangkan nilai terendah adalah {r1 - 5}"
+                expl = f"Dari (1), total skor gabungan = {m}×{r1} + {n_cnt}×{r2} = {total_avg}, sehingga rata-rata gabungan tunggal (cukup). Dari (2), rentang min-maks tidak menentukan rata-rata."
             else:
-                q_line = "Berapakah panjang sisi sebuah persegi?"
-                s1 = f"Keliling persegi tersebut {4 * x_val} cm"
-                s2 = f"Jumlah panjang sisi persegi dan lebar persegi panjang adalah {rhs2} cm"
-                expl = f"Dari (1), sisi persegi = {4 * x_val}/4 = {x_val} cm (cukup). Dari (2) saja, lebar persegi panjang belum diketahui (tidak cukup)."
+                x_val = rng.randint(4, 15)
+                r2 = x_val + rng.randint(3, 8)
+                q_line = "Berapakah nilai bilangan bulat x?"
+                s1 = f"(x - {x_val})² = 0"
+                s2 = f"(x - {x_val})(x - {r2}) = 0"
+                expl = f"Dari (1), akar kembar menghasilkan tunggal x = {x_val} (cukup). Dari (2), terdapat dua solusi berbeda ({x_val} dan {r2})."
 
         elif target_case == 1:
             # (2) saja cukup
-            b = rng.randint(2, 9)
-            x_val = rng.randint(5, 25)
-            rhs2 = b * x_val
-            k = rng.randint(6, 20)
             if variant == 0:
-                q_line = "Berapakah nilai x?"
-                s1 = f"x - y = {k}"
-                s2 = f"{b}x = {rhs2}"
-                expl = f"Pernyataan (1) memuat dua variabel tak diketahui (tidak cukup). Dari (2), x = {rhs2}/{b} = {x_val} (cukup)."
+                delta = rng.randint(2, 12)
+                q_line = "Apakah x > y (x dan y bilangan real)?"
+                s1 = "x² > y²"
+                s2 = f"2^(x) = 2^(y + {delta})"
+                expl = f"Dari (1), x dan y dapat bertanda negatif (misal |-5|² > |-2|² padahal -5 < -2) sehingga tidak cukup. Dari (2), eksponen basis 2 monoton naik memberi x = y + {delta} > y (cukup)."
             elif variant == 1:
-                q_line = "Berapakah harga 1 buku tulis?"
-                s1 = f"Selisih harga buku tulis dan pulpen adalah Rp{fmt_int_id(k * 500)}"
-                s2 = f"Harga {b} buku tulis adalah {fmt_rp_id(b * x_val * 500)}"
-                expl = f"Dari (1) saja harga pulpen tidak diketahui (tidak cukup). Dari (2), harga 1 buku = {fmt_rp_id(b * x_val * 500)}/{b} = {fmt_rp_id(x_val * 500)} (cukup)."
+                r = rng.randint(3, 14)
+                r_alt = r + rng.randint(2, 7)
+                b_lin = r + r_alt
+                c_lin = r * r_alt
+                q_line = "Berapakah nilai bilangan bulat positif n?"
+                s1 = f"n² - {b_lin}n + {c_lin} = 0"
+                s2 = f"n² - {2 * r}n + {r * r} = 0"
+                expl = f"Faktorisasi (1) adalah (n - {r})(n - {r_alt}) = 0 sehingga ada dua akar positif ({r} atau {r_alt}). Faktorisasi (2) adalah (n - {r})² = 0 → n = {r} tunggal (cukup)."
             else:
-                q_line = "Berapakah nilai bilangan bulat positif p?"
-                s1 = f"p + q = {x_val + k}"
-                s2 = f"p² = {x_val * x_val}"
-                expl = f"Dari (1), p masih bergantung q (tidak cukup). Dari (2) karena syarat p positif, p = {x_val} (cukup)."
+                k = rng.randint(5, 16)
+                d = rng.randint(3, 9)
+                q_line = "Berapakah luas sebuah persegi panjang?"
+                s1 = f"Keliling persegi panjang tersebut {2 * (k + d)} cm"
+                s2 = f"Panjang sisinya {k} cm dengan lebar {k - d if k > d else k + d} cm? Wait tidak: perbandingan panjang : lebar = 3 : 2 dan kelilingnya {10 * rng.randint(2, 6)} cm"
+                u = rng.randint(3, 9)
+                s1 = f"Keliling persegi panjang tersebut {10 * u} cm"
+                s2 = f"Panjang = 3×{u} cm? Tidak, rasio panjang : lebar = 3 : 2 dan selisihnya {u} cm"
+                expl = f"Dari (1) saja hanya diketahui p + l = {5 * u} (banyak pasangan luas berbeda). Dari (2), rasio 3:2 dan selisih {u} cm menghasilkan tunggal p = {3 * u} dan l = {2 * u} sehingga luasnya {6 * u * u} cm² (cukup)."
 
         elif target_case == 2:
             # Bersama-sama cukup
-            x_val = rng.randint(6, 22)
-            y_val = rng.randint(3, x_val - 2)
-            s_sum = x_val + y_val
-            s_diff = x_val - y_val
             if variant == 0:
-                q_line = "Berapakah nilai x?"
-                s1 = f"x + y = {s_sum}"
-                s2 = f"x - y = {s_diff}"
-                expl = f"Masing-masing pernyataan memuat dua variabel sehingga tidak cukup sendirian. Dengan eliminasi bersama-sama: 2x = {s_sum + s_diff} → x = {x_val}."
+                c = rng.randint(-5, 6)
+                q_line = "Apakah bilangan real x lebih besar daripada y?"
+                s1 = f"(x - ({c}))² > (y - ({c}))²" if c < 0 else (f"x² > y²" if c == 0 else f"(x - {c})² > (y - {c})²")
+                s2 = f"x + y > {2 * c}" if c != 0 else "x + y > 0"
+                expl = f"(1) saja gagal karena tanda (x - {c}) dan (y - {c}) bisa negatif; (2) saja tidak mengunci urutan x vs y. Bersama-sama: (x - y)(x + y - {2 * c}) > 0 dan (x + y - {2 * c}) > 0 memaksa x - y > 0 → x > y (cukup bersama)."
             elif variant == 1:
-                q_line = "Berapakah luas sebuah persegi panjang?"
-                s1 = f"Keliling persegi panjang tersebut {2 * (x_val + y_val)} cm"
-                s2 = f"Selisih panjang dan lebarnya adalah {s_diff} cm"
-                expl = f"Dari (1) didapat p + l = {s_sum}, dan dari (2) didapat p - l = {s_diff}. Keduanya bersama-sama menghasilkan p = {x_val} cm dan l = {y_val} cm sehingga luasnya {x_val * y_val} cm²."
+                c = rng.randint(6, 18)
+                d = rng.randint(2, c - 2)
+                q_line = "Berapakah nilai bilangan real x?"
+                s1 = f"|x - {c}| = {d}"
+                s2 = f"x < {c}"
+                expl = f"Dari (1), x bisa {c - d} atau {c + d}. Dari (2) saja, batas x < {c} memberi tak hingga nilai. Menggabungkan keduanya memaksa x = {c - d} secara tunggal."
             else:
-                p_harga = rng.randint(4, 15) * 1000
-                q_harga = rng.randint(2, 9) * 1000
-                if p_harga == q_harga:
+                p_r = rng.randint(4, 7)
+                q_r = rng.randint(2, p_r - 1)
+                if math.gcd(p_r, q_r) != 1:
                     continue
-                q_line = "Berapakah harga 1 kilogram apel?"
-                s1 = f"Harga 1 kg apel dan 1 kg jeruk adalah {fmt_rp_id(p_harga + q_harga)}"
-                s2 = f"Harga 2 kg apel dan 1 kg jeruk adalah {fmt_rp_id(2 * p_harga + q_harga)}"
-                expl = f"Satu persamaan dua variabel tidak cukup. Menggabungkan (2) - (1) langsung memberi harga 1 kg apel = {fmt_rp_id(p_harga)}."
+                unit = rng.randint(2, 8)
+                q_line = "Berapakah selisih dua bilangan positif A dan B (A > B)?"
+                s1 = f"Rasio A : B adalah {p_r} : {q_r}"
+                s2 = f"A + B = {(p_r + q_r) * unit}"
+                expl = f"Masing-masing saja hanya memberi rasio atau jumlah total. Bersama-sama, 1 bagian = {(p_r + q_r) * unit} / {p_r + q_r} = {unit}, sehingga A - B = ({p_r} - {q_r}) × {unit} = {(p_r - q_r) * unit}."
 
         elif target_case == 3:
             # Masing-masing saja cukup
-            x_val = rng.randint(6, 20)
+            s = rng.randint(5, 16)
             if variant == 0:
-                a1 = rng.randint(2, 6)
-                a2 = rng.randint(7, 11)
-                q_line = "Berapakah nilai bilangan positif m?"
-                s1 = f"{a1}m + 5 = {a1 * x_val + 5}"
-                s2 = f"m² = {x_val * x_val}"
-                expl = f"Dari (1), m = {x_val} (cukup). Dari (2), karena m positif maka m = {x_val} juga tunggal (cukup). Jadi masing-masing saja cukup."
+                k = rng.randint(2, 6)
+                q_line = "Berapakah nilai bilangan real p?"
+                s1 = f"p³ = {s ** 3}"
+                s2 = f"{k}^(p - {s - 2}) = {k * k}"
+                expl = f"Dari (1), akar pangkat tiga real tunggal p = {s}. Dari (2), p - {s - 2} = 2 → p = {s}. Masing-masing saja cukup."
             elif variant == 1:
-                q_line = "Berapakah panjang sisi sebuah persegi?"
-                s1 = f"Keliling persegi adalah {4 * x_val} cm"
-                s2 = f"Luas persegi adalah {x_val * x_val} cm²"
-                expl = f"Dari (1), sisi = {4 * x_val}/4 = {x_val} cm. Dari (2), sisi = √{x_val * x_val} = {x_val} cm. Masing-masing cukup."
+                q_line = "Berapakah luas sebuah persegi PQRS?"
+                s1 = f"Panjang diagonal persegi tersebut {s}√2 cm"
+                s2 = f"Keliling persegi adalah {4 * s} cm"
+                expl = f"Dari (1), L = d²/2 = ({s}√2)²/2 = {s * s} cm². Dari (2), s = {4 * s}/4 = {s} → L = {s * s} cm². Masing-masing saja cukup."
             else:
-                rate = rng.randint(2, 8)
-                q_line = "Berapakah waktu tempuh kendaraan dalam jam?"
-                s1 = f"Jarak {rate * x_val} km ditempuh dengan kecepatan {rate * 10 // 10} km/jam"
-                s2 = f"Waktu tempuh ditambah 4 jam sama dengan {x_val + 4} jam"
-                expl = f"Dari (1) diperoleh t = {x_val} jam, dan dari (2) diperoleh t = {x_val + 4} - 4 = {x_val} jam. Masing-masing cukup."
+                a_r = rng.randint(2, 5)
+                b_r = rng.randint(a_r + 1, 8)
+                if math.gcd(a_r, b_r) != 1:
+                    continue
+                q_line = "Jika m dan n bilangan positif, berapakah perbandingan m : n?"
+                s1 = f"{a_r * a_r}m² = {b_r * b_r}n²"
+                s2 = f"{3 * a_r}m + {b_r}n = {4 * b_r}n"
+                # Wait check s1 & s2! From s1: (a_r*m)^2 = (b_r*n)^2 -> m/n = b_r/a_r!
+                # Check s2: 3*a_r*m = 3*b_r*n -> m/n = b_r/a_r! IDENTICAL!
+                expl = f"Karena m, n > 0: dari (1) diperoleh {a_r}m = {b_r}n → m:n = {b_r}:{a_r}; dari (2) diperoleh {3 * a_r}m = {3 * b_r}n → m:n = {b_r}:{a_r}. Masing-masing saja cukup."
 
         else:
             # Kedua tidak cukup
-            c1 = rng.randint(8, 30)
-            k = rng.randint(2, 5)
             if variant == 0:
-                q_line = "Berapakah nilai x?"
-                s1 = f"x + y = {c1}"
-                s2 = f"{k}x + {k}y = {k * c1}"
-                expl = f"Persamaan (2) hanyalah kelipatan {k} dari persamaan (1), sehingga keduanya setara dan tidak memberikan dua persamaan independen. Nilai x tidak dapat ditentukan."
+                c = rng.randint(2, 8)
+                top = c + rng.randint(4, 10)
+                q_line = f"Apakah bilangan bulat x lebih besar daripada {c}?"
+                s1 = f"x² > {c * c}"
+                s2 = f"x < {top}"
+                expl = f"Nilai x = {c + 1} memenuhi kedua pernyataan (jawaban Ya), tetapi nilai x = -{c + 1} juga memenuhi keduanya (jawaban Tidak). Jadi kedua pernyataan belum cukup."
             elif variant == 1:
-                q_line = "Berapakah luas persegi panjang ABCD?"
-                s1 = f"Keliling persegi panjang adalah {2 * c1} cm"
-                s2 = f"Jumlah panjang dan lebar adalah {c1} cm"
-                expl = f"Kedua pernyataan menyampaikan informasi identik (p + l = {c1}), sehingga panjang dan lebar punya banyak kemungkinan nilai. Data tidak cukup."
+                k1 = rng.randint(2, 5)
+                k2 = rng.randint(2, 5)
+                rhs = rng.randint(10, 30)
+                m = rng.randint(2, 4)
+                q_line = "Berapakah nilai 3x - y?"
+                s1 = f"{k1}x + {k2}y = {rhs}"
+                s2 = f"{m * k1}x + {m * k2}y = {m * rhs}"
+                expl = f"Persamaan (2) adalah kelipatan {m} dari persamaan (1), sehingga keduanya dependen dan menyisakan tak hingga pasangan (x, y). Nilai 3x - y tidak dapat ditentukan."
             else:
-                q_line = "Berapakah jumlah kelereng Budi saat ini?"
-                s1 = f"Kelereng Andi lebih banyak {k} butir dari kelereng Rina"
-                s2 = f"Jumlah kelereng Andi dan Rina adalah {c1} butir"
-                expl = f"Kedua pernyataan hanya membahas kelereng Andi dan Rina, tidak memuat informasi apa pun tentang kelereng Budi. Data tidak cukup."
+                deg = rng.randint(35, 75)
+                perim = rng.randint(24, 54)
+                q_line = "Berapakah panjang sisi BC pada segitiga ABC?"
+                s1 = f"Besar sudut A adalah {deg}° dan sudut B adalah {deg + 5}°"
+                s2 = f"Besar sudut C adalah {180 - 2 * deg - 5}° dan garis tinggi dari A membagi sudutnya"
+                expl = f"Seluruh informasi (1) dan (2) hanya menentukan bentuk sudut-sudut segitiga (sebangun) tanpa satu pun ukuran panjang sisi yang mengunci skala segitiga."
 
         stem = (
             f"Putuskan apakah pernyataan (1) dan (2) berikut cukup untuk menjawab pertanyaan:\n"
@@ -834,7 +878,6 @@ def gen_kelengkapan_data(pkg_idx, rng, seen_stems):
             continue
         seen_stems.add(stem)
 
-        # Keep fixed standard order A-E for Data Sufficiency as commonly tested (shuffle happens at runtime if user toggles Auto-Flip options)
         opsi = {LETTERS[i]: DATA_SUFFICIENCY_OPTS[i] for i in range(5)}
         kunci = LETTERS[target_case]
         return {
@@ -846,7 +889,7 @@ def gen_kelengkapan_data(pkg_idx, rng, seen_stems):
             "kunci": kunci,
             "skor": None,
             "pembahasan": expl,
-            "sumber": "Soal Orisinal Terverifikasi Python (Tipe Kelengkapan Data SKD CPNS 2026 & CAT BKN)",
+            "sumber": "Soal Orisinal Terverifikasi Python (HOTS Kelengkapan Data SKD 2026 & CAT BKN)",
             "sumberLinks": [
                 {"label": "Portal CAT BKN", "url": "https://cat.bkn.go.id"},
                 {"label": "SkillAcademy", "url": "https://www.skillacademy.com"},
@@ -856,65 +899,84 @@ def gen_kelengkapan_data(pkg_idx, rng, seen_stems):
 
 
 def gen_pola_tabel_3kolom(pkg_idx, rng, seen_stems):
-    """Tipe Gambar 6 (Viracun): Tabel 3 Kolom dengan nilai x."""
+    """HOTS Pola Tabel 3 Kolom non-linear dengan posisi x bervariasi (Kolom 1, 2, atau 3)."""
     rules = [
-        ("2×Kolom 1 - Kolom 2", lambda a, b: 2 * a - b),
-        ("2×Kolom 1 + Kolom 2", lambda a, b: 2 * a + b),
-        ("Kolom 1 + 2×Kolom 2", lambda a, b: a + 2 * b),
-        ("3×Kolom 1 - Kolom 2", lambda a, b: 3 * a - b),
-        ("Kolom 1 × Kolom 2 + 3", lambda a, b: a * b + 3),
-        ("(Kolom 1 + Kolom 2) × 2", lambda a, b: (a + b) * 2),
         ("Kolom 1² - Kolom 2", lambda a, b: a * a - b),
+        ("Kolom 1² + 2×Kolom 2", lambda a, b: a * a + 2 * b),
+        ("(Kolom 1 × Kolom 2) - (Kolom 1 + Kolom 2)", lambda a, b: a * b - (a + b)),
+        ("(Kolom 1 + Kolom 2) × 3 - 5", lambda a, b: (a + b) * 3 - 5),
+        ("(Kolom 1 - Kolom 2)² + Kolom 2", lambda a, b: (a - b) ** 2 + b),
+        ("2×Kolom 1 + Kolom 2²", lambda a, b: 2 * a + b * b),
+        ("(2×Kolom 1 + Kolom 2) × 2", lambda a, b: (2 * a + b) * 2),
     ]
-    for offset_try in range(200):
+    for offset_try in range(300):
         rule_name, fn = rules[(pkg_idx + offset_try) % len(rules)]
         rows_full = []
         ok = True
         for r in range(4):
-            k1 = rng.randint(5 + r * 3, 14 + r * 6) if "²" not in rule_name else rng.randint(4 + r * 2, 10 + r * 3)
-            k2 = rng.randint(4 + r * 2, 12 + r * 4)
+            k1 = rng.randint(4 + r * 2, 12 + r * 3) if "²" in rule_name else rng.randint(5 + r * 2, 15 + r * 4)
+            k2 = rng.randint(3 + r, 10 + r * 2)
+            if "(Kolom 1 - Kolom 2)²" in rule_name and k1 <= k2:
+                k1 = k2 + rng.randint(2, 7)
             k3 = fn(k1, k2)
-            if k3 <= 0 or k3 > 450:
+            if k3 <= 0 or k3 > 500:
                 ok = False
                 break
             rows_full.append((k1, k2, k3))
         if not ok:
             continue
 
-        x_row = 0 if pkg_idx % 2 == 1 else 3
-        ans_val = rows_full[x_row][2]
-        display_rows = [
-            (r[0], r[1], "x" if idx == x_row else r[2])
-            for idx, r in enumerate(rows_full)
-        ]
-        key_sig = f"TBL3|{tuple(rows_full)}|{x_row}"
+        x_row = 0 if pkg_idx % 3 == 1 else (2 if pkg_idx % 3 == 2 else 3)
+        x_col = 2 if pkg_idx % 4 in (0, 1) else (1 if pkg_idx % 4 == 2 else 0)
+        rk1, rk2, rk3 = rows_full[x_row]
+        ans_val = rows_full[x_row][x_col]
+
+        # Enforce unique positive integer solution in 1..250 for missing column
+        if x_col == 0:
+            sols = [cx for cx in range(1, 250) if fn(cx, rk2) == rk3]
+            if "(Kolom 1 - Kolom 2)²" in rule_name:
+                sols = [cx for cx in sols if cx > rk2]
+            if len(sols) != 1 or sols[0] != ans_val:
+                continue
+        elif x_col == 1:
+            sols = [cy for cy in range(1, 250) if fn(rk1, cy) == rk3]
+            if len(sols) != 1 or sols[0] != ans_val:
+                continue
+
+        display_rows = []
+        for idx, r in enumerate(rows_full):
+            row_vals = list(r)
+            if idx == x_row:
+                row_vals[x_col] = "x"
+            display_rows.append(tuple(row_vals))
+
+        key_sig = f"TBL3|{tuple(rows_full)}|{x_row}|{x_col}"
         if key_sig in seen_stems:
             continue
         seen_stems.add(key_sig)
 
         dists = []
-        for delta in [-4, -2, -1, 1, 2, 3, 4, 6]:
+        for delta in [-5, -3, -2, -1, 1, 2, 3, 5, 7]:
             cand = str(ans_val + delta)
             if ans_val + delta > 0 and cand != str(ans_val) and cand not in dists:
                 dists.append(cand)
             if len(dists) == 4:
                 break
         opsi, kunci = pack_opts(str(ans_val), dists, rng)
-        target_k1, target_k2, _ = rows_full[x_row]
         return {
             "subtest": "TIU",
             "kategori": "Numerik - Deret Angka",
-            "soal": "Perhatikan pola bilangan pada tabel tiga kolom di bawah ini. Nilai x yang tepat untuk melengkapi tabel adalah ...",
+            "soal": "Perhatikan hubungan antarbilangan pada tabel tiga kolom di bawah ini. Nilai x yang tepat untuk melengkapi tabel adalah ...",
             "svg": render_table_3col_svg(display_rows),
             "opsi": opsi,
             "kunci": kunci,
             "skor": None,
             "pembahasan": (
-                f"Pada setiap baris berlaku pola Kolom 3 = {rule_name}.\n"
-                f"• Baris pembanding membuktikan aturan konsisten pada seluruh baris.\n"
-                f"• Untuk baris target (Kolom 1 = {target_k1}, Kolom 2 = {target_k2}): nilai x = {ans_val}."
+                f"Setiap baris memenuhi pola konstan: Kolom 3 = {rule_name}.\n"
+                f"• Uji ketiga baris lengkap membuktikan rumus konsisten.\n"
+                f"• Pada baris target ({rk1}, {rk2}, {rk3}), nilai x (Kolom {x_col + 1}) = {ans_val}."
             ),
-            "sumber": "Soal Orisinal Terverifikasi Python (Tipe Pola Tabel 3 Kolom Viracun / SKD 2026)",
+            "sumber": "Soal Orisinal Terverifikasi Python (HOTS Pola Tabel 3 Kolom SKD 2026)",
             "sumberLinks": [
                 {"label": "Portal CAT BKN", "url": "https://cat.bkn.go.id"},
                 {"label": "Drillo", "url": "https://drillo.id"},
@@ -924,53 +986,57 @@ def gen_pola_tabel_3kolom(pkg_idx, rng, seen_stems):
 
 
 def gen_pola_tabel_suku(pkg_idx, rng, seen_stems):
-    """Tipe Gambar 8 (CND / DosenDeso): Tabel Suku ke-n dan Nilai."""
-    for _ in range(300):
-        a = rng.randint(4, 14)
-        b = rng.randint(-9, 15)
-        gaps = rng.sample(range(2, 8), 4)
-        n1 = rng.randint(2, 5)
+    """HOTS Pola Tabel Suku ke-n bertingkat kuadratik U(n) = a*n^2 + b*n + c."""
+    for _ in range(400):
+        a = rng.randint(1, 3)
+        b = rng.randint(1, 7)
+        c = rng.randint(-4, 10)
+        gaps = rng.sample(range(1, 4), 3)
+        n1 = rng.randint(1, 3)
         ns = [n1, n1 + gaps[0], n1 + gaps[0] + gaps[1], n1 + gaps[0] + gaps[1] + gaps[2]]
-        rows = [(n, a * n + b) for n in ns]
+        # Keep non-consecutive gaps so candidate fits quadratic
+        if len(set(gaps)) < 2:
+            continue
+        fn_u = lambda n: a * n * n + b * n + c
+        rows = [(n, fn_u(n)) for n in ns]
         if any(v <= 0 for _, v in rows):
             continue
 
         ask_order = pkg_idx % 2 == 1
-        target_n = rng.randint(ns[1] + 1, ns[2] + 5)
-        while target_n in ns:
-            target_n += 1
-        target_val = a * target_n + b
+        target_n = ns[-1] + rng.randint(1, 3)
+        target_val = fn_u(target_n)
 
-        key_sig = f"SUKU|{tuple(rows)}|{target_n}|{ask_order}"
+        key_sig = f"SUKUQ|{tuple(rows)}|{target_n}|{ask_order}"
         if key_sig in seen_stems:
             continue
         seen_stems.add(key_sig)
 
-        b_str = f"+ {b}" if b >= 0 else f"- {abs(b)}"
+        c_str = f"+ {c}" if c > 0 else (f"- {abs(c)}" if c < 0 else "")
+        b_str = f"+ {b}n"
+        a_str = f"{a}n²" if a > 1 else "n²"
         if ask_order:
-            soal = f"Amati hubungan antara nomor suku dan nilainya pada tabel berikut. Nilai {target_val} ada pada urutan ke-..."
+            soal = f"Amati pola pertumbuhan nilai terhadap nomor suku pada tabel berikut. Nilai {target_val} berada pada suku ke-..."
             ans_str = str(target_n)
-            dists = []
-            for d in [-3, -2, -1, 1, 2, 3]:
-                if target_n + d > 0 and str(target_n + d) != ans_str:
-                    dists.append(str(target_n + d))
-                if len(dists) == 4:
-                    break
+            dists = [str(target_n + d) for d in [-2, -1, 1, 2] if target_n + d > 0]
+            while len(dists) < 4:
+                dists.append(str(target_n + len(dists) + 2))
             expl = (
-                f"Cek selisih antar-nilai dibagi selisih antar-suku: ({rows[1][1]} - {rows[0][1]}) / ({ns[1]} - {ns[0]}) = {a}.\n"
-                f"Sehingga rumus suku adalah U(n) = {a}n {b_str}.\n"
-                f"{a}n {b_str} = {target_val} → {a}n = {target_val - b} → n = {target_n}."
+                f"Karena pertambahan nilai tidak linear melainkan membentuk beda tingkat kedua konstan ({2 * a}), rumus umumnya U(n) = {a_str} {b_str} {c_str}.\n"
+                f"Dengan menguji rumus pada tabel lalu menyamakan U(n) = {target_val}, diperoleh n = {target_n}."
             )
         else:
-            soal = f"Amati hubungan antara nomor suku dan nilainya pada tabel berikut. Nilai pada suku ke-{target_n} adalah ..."
+            soal = f"Amati pola pertumbuhan nilai terhadap nomor suku pada tabel berikut. Nilai pada suku ke-{target_n} adalah ..."
             ans_str = str(target_val)
-            dists = [str(target_val + d) for d in [-a, a, -2 * a, 2 * a]]
+            step_near = max(3, a * target_n)
+            dists = [str(target_val + d) for d in [-step_near, -4, 4, step_near] if target_val + d > 0]
+            if len(set(dists)) < 4:
+                dists = [str(target_val + d) for d in [-8, -4, 4, 8]]
             expl = (
-                f"Dari perbandingan selisih nilai terhadap selisih urutan suku diperoleh beda konstan = {a}, sehingga U(n) = {a}n {b_str}.\n"
-                f"Untuk suku ke-{target_n}: ({a} × {target_n}) {b_str} = {target_val}."
+                f"Pola memenuhi fungsi kuadratik bertingkat (beda tingkat kedua = {2 * a}) yakni U(n) = {a_str} {b_str} {c_str}.\n"
+                f"Untuk suku ke-{target_n}: U({target_n}) = {a}({target_n}²) + {b}({target_n}) {c_str} = {target_val}."
             )
 
-        opsi, kunci = pack_opts(ans_str, dists, rng)
+        opsi, kunci = pack_opts(ans_str, dists[:4], rng)
         return {
             "subtest": "TIU",
             "kategori": "Numerik - Deret Angka",
@@ -980,7 +1046,7 @@ def gen_pola_tabel_suku(pkg_idx, rng, seen_stems):
             "kunci": kunci,
             "skor": None,
             "pembahasan": expl,
-            "sumber": "Soal Orisinal Terverifikasi Python (Tipe Pola Angka Tabel Suku ke-n / SKD 2026)",
+            "sumber": "Soal Orisinal Terverifikasi Python (HOTS Pola Kuadratik Tabel Suku SKD 2026)",
             "sumberLinks": [
                 {"label": "Portal CAT BKN", "url": "https://cat.bkn.go.id"},
                 {"label": "Drillo", "url": "https://drillo.id"},
@@ -990,43 +1056,51 @@ def gen_pola_tabel_suku(pkg_idx, rng, seen_stems):
 
 
 def gen_deret_tabel_3x3(pkg_idx, rng, seen_stems):
-    """Tipe Gambar 9 (BerkarirASN): Deret Tabel Kotak 3x3."""
+    """HOTS Deret Tabel Kotak 3x3 non-linear dengan posisi '?' fleksibel."""
     rules = [
         ("Kolom 1² + Kolom 2", lambda a, b: a * a + b),
         ("Kolom 1² - Kolom 2", lambda a, b: a * a - b),
-        ("(Kolom 1 × Kolom 2) + 4", lambda a, b: a * b + 4),
-        ("(Kolom 1 + Kolom 2) × 3", lambda a, b: (a + b) * 3),
-        ("Kolom 1 × (Kolom 2 + 2)", lambda a, b: a * (b + 2)),
-        ("4×Kolom 1 - Kolom 2", lambda a, b: 4 * a - b),
+        ("(Kolom 1 × Kolom 2) + Kolom 1", lambda a, b: a * b + a),
+        ("(Kolom 1 + Kolom 2) × Kolom 1", lambda a, b: (a + b) * a),
+        ("2×Kolom 1 + Kolom 2²", lambda a, b: 2 * a + b * b),
+        ("Kolom 1³ - Kolom 2", lambda a, b: a ** 3 - b),
     ]
-    for off in range(250):
+    for off in range(300):
         rname, fn = rules[(pkg_idx + off) % len(rules)]
         grid_full = []
         ok = True
-        for r in range(3):
-            a = rng.randint(2, 8) if "²" in rname else rng.randint(3, 14)
-            b = rng.randint(1, 9)
+        for _ in range(3):
+            a = rng.randint(2, 6) if "³" in rname else (rng.randint(3, 10) if "²" in rname else rng.randint(4, 14))
+            b = rng.randint(2, 9)
             c = fn(a, b)
-            if c <= 0 or c > 150:
+            if c <= 0 or c > 240:
                 ok = False
                 break
             grid_full.append([a, b, c])
         if not ok:
             continue
 
-        q_row = 0 if pkg_idx % 2 == 1 else 2
-        ans_val = grid_full[q_row][2]
+        q_row = 0 if pkg_idx % 3 == 1 else (1 if pkg_idx % 3 == 2 else 2)
+        q_col = 2 if pkg_idx % 4 in (0, 1, 2) else 1
+        ra, rb, rc = grid_full[q_row]
+        ans_val = grid_full[q_row][q_col]
+
+        if q_col == 1:
+            sols = [cb for cb in range(1, 200) if fn(ra, cb) == rc]
+            if len(sols) != 1 or sols[0] != ans_val:
+                continue
+
         display = [
-            [row[0], row[1], "?" if r_idx == q_row else row[2]]
+            [row[0], "?" if (r_idx == q_row and q_col == 1) else row[1], "?" if (r_idx == q_row and q_col == 2) else row[2]]
             for r_idx, row in enumerate(grid_full)
         ]
-        key_sig = f"GRID3X3|{tuple(tuple(x) for x in grid_full)}|{q_row}"
+        key_sig = f"GRID3X3|{tuple(tuple(x) for x in grid_full)}|{q_row}|{q_col}"
         if key_sig in seen_stems:
             continue
         seen_stems.add(key_sig)
 
         dists = []
-        for d in [-5, -3, -2, -1, 1, 2, 3, 5, 7]:
+        for d in [-6, -4, -2, -1, 1, 2, 4, 6, 9]:
             if ans_val + d > 0 and str(ans_val + d) not in dists and ans_val + d != ans_val:
                 dists.append(str(ans_val + d))
             if len(dists) == 4:
@@ -1035,17 +1109,17 @@ def gen_deret_tabel_3x3(pkg_idx, rng, seen_stems):
         return {
             "subtest": "TIU",
             "kategori": "Numerik - Deret Angka",
-            "soal": "Perhatikan susunan bilangan pada deret tabel 3×3 berikut. Bilangan yang tepat menggantikan tanda tanya (?) adalah ...",
+            "soal": "Perhatikan relasi bilangan antar-kolom pada deret tabel 3×3 berikut. Bilangan yang tepat menggantikan tanda tanya (?) adalah ...",
             "svg": render_grid_3x3_svg(display),
             "opsi": opsi,
             "kunci": kunci,
             "skor": None,
             "pembahasan": (
-                f"Setiap baris memenuhi pola Kolom 3 = {rname}.\n"
-                f"• Baris referensi memvalidasi pola yang sama.\n"
-                f"• Maka untuk baris target ({grid_full[q_row][0]} dan {grid_full[q_row][1]}), hasilnya adalah {ans_val}."
+                f"Setiap baris mematuhi pola Kolom 3 = {rname}.\n"
+                f"• Kedua baris utuh mengonfirmasi rumus non-linear tersebut.\n"
+                f"• Untuk baris target ({ra}, {rb}, {rc}), nilai pengganti (?) = {ans_val}."
             ),
-            "sumber": "Soal Orisinal Terverifikasi Python (Tipe Deret Tabel Kotak 3×3 BerkarirASN / SKD 2026)",
+            "sumber": "Soal Orisinal Terverifikasi Python (HOTS Deret Kotak 3×3 SKD 2026)",
             "sumberLinks": [
                 {"label": "Portal CAT BKN", "url": "https://cat.bkn.go.id"},
                 {"label": "MisiPNS", "url": "https://misipns.com"},
@@ -1055,34 +1129,34 @@ def gen_deret_tabel_3x3(pkg_idx, rng, seen_stems):
 
 
 def gen_optimalisasi_biaya(pkg_idx, rng, seen_stems):
-    """Tipe Gambar 7 (Viracun): Optimalisasi Biaya Paket A vs Paket B."""
+    """HOTS Optimalisasi Biaya Paket A vs Paket B dengan jebakan greedy-only-B dan opsi kurang-kuota."""
     buyers = ["Ani", "Budi", "Citra", "Dina", "Eka", "Fajar", "Gita", "Hadi", "Intan", "Joko"]
     items_cfg = [
-        ("buku tulis", "kegiatan kelas"),
-        ("map arsip", "kebutuhan administrasi"),
-        ("pulpen gel", "perlengkapan ujian"),
-        ("botol air mineral", "acara rapat desa"),
-        ("kertas catatan", "pelatihan peserta"),
-        ("baterai AA", "operasional peralatan kantor"),
+        ("buku modul", "bimbel instansi"),
+        ("map sertifikat", "ujian sertifikasi"),
+        ("pulpen ujian", "tes seleksi daerah"),
+        ("botol air mineral", "rapat koordinasi"),
+        ("blok catatan", "pelatihan teknis"),
+        ("baterai alat ukur", "survei lapangan"),
     ]
-    for _ in range(300):
+    for _ in range(500):
         buyer = buyers[(pkg_idx - 1) % len(buyers)]
         unit_name, context = rng.choice(items_cfg)
         q_a = rng.choice([3, 4, 5])
-        q_b = rng.choice([6, 8, 9, 10])
-        if q_b <= q_a or math.gcd(q_a, q_b) == q_a and rng.random() < 0.3:
-            pass
-        u_a = rng.randint(7, 14) * 1000
-        # Make Paket B cheaper per unit than Paket A
+        q_b = rng.choice([7, 8, 9, 11])
+        if q_b <= q_a or math.gcd(q_a, q_b) == q_a:
+            continue
+        u_a = rng.randint(8, 16) * 1000
         p_a = q_a * u_a
-        discount_b = rng.randint(3, 12) * 1000
+        discount_b = rng.randint(4, 15) * 1000
         p_b = q_b * u_a - discount_b
         if p_b <= p_a or p_b % 1000 != 0:
             continue
 
-        target_qty = rng.randint(q_b + 3, q_b * 3 + 4)
+        target_qty = rng.randint(q_b + 4, q_b * 3 + 5)
+        if target_qty % q_b == 0:
+            continue
 
-        # Exhaustive exact global minimum cost search for a*q_a + b*q_b >= target_qty
         max_a = math.ceil(target_qty / q_a) + 1
         max_b = math.ceil(target_qty / q_b) + 1
         best_cost = None
@@ -1097,26 +1171,40 @@ def gen_optimalisasi_biaya(pkg_idx, rng, seen_stems):
                         best_cost = c
                         best_combo = (a_cnt, b_cnt)
 
-        key_sig = f"OPT|{unit_name}|{q_a}|{p_a}|{q_b}|{p_b}|{target_qty}"
+        # Force greedy pure-B to be strictly worse than optimal mixed combo (genuine HOTS!)
+        pure_b_cost = math.ceil(target_qty / q_b) * p_b
+        if best_combo[0] == 0 or best_combo[1] == 0 or pure_b_cost <= best_cost:
+            continue
+
+        key_sig = f"OPT2|{unit_name}|{q_a}|{p_a}|{q_b}|{p_b}|{target_qty}"
         if key_sig in seen_stems:
             continue
 
-        # Distractors: feasible suboptimal costs plus close steps above/near minimum
+        # Mix higher feasible traps (including pure_b_cost!) AND 1-2 infeasible lower traps (short by >= 1 unit)
+        under_b_cost = (target_qty // q_b) * p_b
+        fractional_trap = int(round(target_qty * (p_b / q_b) / 1000.0)) * 1000
+        cand_lows = [c for c in (under_b_cost, fractional_trap, best_cost - 3000) if 0 < c < best_cost and c not in all_feasible_costs]
         higher_feasible = sorted([c for c in all_feasible_costs if c > best_cost])
-        cand_dists = higher_feasible[:3]
-        for extra in [2000, 4000, 6000, 8000, 12000, -4000]:
-            val = best_cost + extra
-            if val > 0 and val != best_cost and val not in cand_dists:
-                # Only add lower distractor if it is strictly infeasible (< best_cost) - actually negative extras would only happen if not feasible
-                if val > best_cost:
-                    cand_dists.append(val)
-        cand_dists = sorted(set(cand_dists))[:4]
+
+        cand_dists = []
+        for lc in sorted(set(cand_lows), reverse=True)[:2]:
+            cand_dists.append(lc)
+        if pure_b_cost not in cand_dists and pure_b_cost != best_cost:
+            cand_dists.append(pure_b_cost)
+        for hc in higher_feasible:
+            if hc not in cand_dists:
+                cand_dists.append(hc)
+            if len(cand_dists) == 4:
+                break
+        for extra in [4000, 8000, 12000]:
+            if len(cand_dists) < 4 and (best_cost + extra) not in cand_dists:
+                cand_dists.append(best_cost + extra)
         if len(cand_dists) < 4:
             continue
 
         seen_stems.add(key_sig)
         ans_str = fmt_rp_id(best_cost)
-        dist_strs = [fmt_rp_id(c) for c in cand_dists]
+        dist_strs = [fmt_rp_id(c) for c in cand_dists[:4]]
         opsi, kunci = pack_opts(ans_str, dist_strs, rng)
         ba, bb = best_combo
         got_qty = ba * q_a + bb * q_b
@@ -1124,22 +1212,21 @@ def gen_optimalisasi_biaya(pkg_idx, rng, seen_stems):
             "subtest": "TIU",
             "kategori": "Numerik - Soal Cerita",
             "soal": (
-                f"{buyer} ingin membeli minimal {target_qty} {unit_name} untuk {context}. "
-                f"Di toko tersedia dua pilihan paket pada tabel berikut. "
-                f"Berapa biaya minimum yang harus dibayar {buyer}?"
+                f"{buyer} wajib menyiapkan minimal {target_qty} {unit_name} untuk {context}. "
+                f"Toko menyediakan dua jenis paket kemasan pada tabel berikut (tidak dijual eceran). "
+                f"Berapa biaya sah PALING MINIMUM agar kebutuhan {target_qty} unit terpenuhi?"
             ),
             "svg": render_paket_harga_svg(unit_name, q_a, p_a, q_b, p_b),
             "opsi": opsi,
             "kunci": kunci,
             "skor": None,
             "pembahasan": (
-                f"Bandingkan harga satuan dan semua kombinasi memenuhi minimal {target_qty} {unit_name}:\n"
-                f"• Paket A: {fmt_rp_id(p_a)} / {q_a} = {fmt_rp_id(p_a // q_a)} per unit\n"
-                f"• Paket B: {fmt_rp_id(p_b)} / {q_b} ≈ {fmt_rp_id(p_b // q_b)} per unit (lebih hemat)\n"
-                f"• Kombinasi paling hemat adalah {ba} Paket A + {bb} Paket B (total {got_qty} {unit_name}) "
-                f"dengan total biaya = {ba}×{fmt_rp_id(p_a)} + {bb}×{fmt_rp_id(p_b)} = {ans_str}."
+                f"Hati-hati memilih harga per unit termurah saja tanpa mengecek sisa kelebihan kuota!\n"
+                f"• Jika membeli Paket B saja ({math.ceil(target_qty / q_b)}×{q_b} = {math.ceil(target_qty / q_b)*q_b} unit), biaya membengkak menjadi {fmt_rp_id(pure_b_cost)}.\n"
+                f"• Kombinasi paling optimal yang memenuhi ≥ {target_qty} unit adalah {ba} Paket A + {bb} Paket B "
+                f"(total {got_qty} unit) dengan biaya minimum = {ba}×{fmt_rp_id(p_a)} + {bb}×{fmt_rp_id(p_b)} = {ans_str}."
             ),
-            "sumber": "Soal Orisinal Terverifikasi Python (Tipe Optimalisasi Biaya Viracun / SKD 2026 & CAT BKN)",
+            "sumber": "Soal Orisinal Terverifikasi Python (HOTS Optimalisasi Kombinasi SKD 2026 & CAT BKN)",
             "sumberLinks": [
                 {"label": "Portal CAT BKN", "url": "https://cat.bkn.go.id"},
                 {"label": "SkillAcademy", "url": "https://www.skillacademy.com"},

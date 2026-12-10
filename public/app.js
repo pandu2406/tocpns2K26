@@ -44,7 +44,7 @@ const FORMASI_CONFIG = {
   },
 };
 
-const BANK_VERSION = "2026-12-08-hots100-v3";
+const BANK_VERSION = "2026-12-10-hots-pro-v4";
 
 const state = {
   manifest: null,

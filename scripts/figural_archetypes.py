@@ -1118,6 +1118,405 @@ def matrix_latin_hatch(pkg_idx, rng):
     }
 
 
+def serial_hots_orbit_toggle(pkg_idx, rng):
+    """11 (HOTS Serial). Penunjuk luar CW + orbit titik CCW selang warna + paritas inti pusat."""
+    o_start = (pkg_idx * 45) % 360
+    o_step = 45 if pkg_idx % 2 == 1 else 90
+    d_start = (pkg_idx * 3) % 8
+    d_step = -1 if pkg_idx % 3 != 0 else -2  # CCW
+
+    def draw(outer_deg, dot_idx, dot_dark, core_filled):
+        parts = [
+            '<circle cx="50" cy="50" r="30" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="3 2"/>',
+            '<rect x="14" y="14" width="72" height="72" rx="10" fill="none" stroke="#cbd5e1" stroke-width="1.2"/>',
+        ]
+        # Outer pointer triangle on rim
+        rad_o = math.radians(outer_deg - 90)
+        tip_x, tip_y = 50 + 38 * math.cos(rad_o), 50 + 38 * math.sin(rad_o)
+        b1_x, b1_y = 50 + 31 * math.cos(rad_o - 0.18), 50 + 31 * math.sin(rad_o - 0.18)
+        b2_x, b2_y = 50 + 31 * math.cos(rad_o + 0.18), 50 + 31 * math.sin(rad_o + 0.18)
+        parts.append(f'<polygon points="{tip_x:.1f},{tip_y:.1f} {b1_x:.1f},{b1_y:.1f} {b2_x:.1f},{b2_y:.1f}" fill="#0f172a"/>')
+        # Orbiting dot CCW
+        rad_d = math.radians((dot_idx % 8) * 45 - 90)
+        dx, dy = 50 + 23 * math.cos(rad_d), 50 + 23 * math.sin(rad_d)
+        dfill = "#0f172a" if dot_dark else "#ffffff"
+        parts.append(f'<circle cx="{dx:.1f}" cy="{dy:.1f}" r="5.5" fill="{dfill}" stroke="#0f172a" stroke-width="2"/>')
+        # Center polygon alternating filled/hollow
+        cfill = "#2563eb" if core_filled else "#ffffff"
+        parts.append(f'<polygon points="50,39 60,50 50,61 40,50" fill="{cfill}" stroke="#1d4ed8" stroke-width="2.2"/>')
+        return "".join(parts)
+
+    seq = []
+    for i in range(5):
+        o_ang = (o_start + i * o_step) % 360
+        d_idx = (d_start + i * d_step) % 8
+        dot_dark = (i % 2 == 0) if (pkg_idx % 2 == 1) else (i % 2 == 1)
+        core_filled = (i % 2 == 1) if (pkg_idx % 3 == 1) else (i % 2 == 0)
+        seq.append((o_ang, d_idx, dot_dark, core_filled))
+
+    frames = [draw(*s) for s in seq]
+    ans = seq[4]
+    oa, di, dd, cf = ans
+    # Tight 1-feature-off distractors
+    wrongs = [
+        wrap_option_svg(draw((oa + 45) % 360, di, dd, cf)),
+        wrap_option_svg(draw(oa, (di + 1) % 8, dd, cf)),
+        wrap_option_svg(draw(oa, di, not dd, cf)),
+        wrap_option_svg(draw(oa, di, dd, not cf)),
+    ]
+    opsi, kunci = pack_svg_options(wrap_option_svg(frames[4]), wrongs, rng)
+    return {
+        "subtest": "TIU",
+        "kategori": "Figural - Serial Gambar",
+        "soal": "Amati secara simultan arah rotasi penunjuk tepi, orbit lingkaran kecil, serta paritas warna inti tengah. Gambar ke-5 yang tepat adalah ...",
+        "svg": build_serial_svg(frames[:4]),
+        "opsi": opsi,
+        "kunci": kunci,
+        "skor": None,
+        "pembahasan": (
+            f"Terapkan 3 aturan terpisah serentak:\n"
+            f"1) Penunjuk segitiga luar berputar CW +{o_step}° tiap langkah.\n"
+            f"2) Lingkaran orbit bergerak CCW ({abs(d_step)*45}°) dan berganti warna hitam/putih tiap langkah.\n"
+            f"3) Belah ketupat inti berganti status isi/kosong tiap langkah.\n"
+            f"Hanya pilihan {kunci} yang memenuhi ketiganya."
+        ),
+    }
+
+
+def serial_hots_dual_grid_xor(pkg_idx, rng):
+    """12 (HOTS Serial). Kisi 3x3 dua token bergerak + indikator sudut CW & diagonal selang-seling."""
+    snake = [(0, 0), (0, 1), (0, 2), (1, 2), (1, 1), (1, 0), (2, 0), (2, 1), (2, 2)]
+    a0 = pkg_idx % 9
+    a_step = 2
+    b_path = [(2, 2), (1, 1), (0, 0), (1, 1), (2, 2)] if pkg_idx % 2 == 1 else [(0, 2), (1, 1), (2, 0), (1, 1), (0, 2)]
+    c0 = pkg_idx % 4
+
+    def draw(rc_a, rc_b, corner_idx, slash_fwd):
+        parts = []
+        for r in range(3):
+            for c in range(3):
+                x, y = 17 + c * 22, 17 + r * 22
+                parts.append(f'<rect x="{x}" y="{y}" width="22" height="22" fill="#ffffff" stroke="#94a3b8" stroke-width="1.3"/>')
+                if (r, c) == rc_a:
+                    parts.append(f'<rect x="{x+4}" y="{y+4}" width="14" height="14" rx="2" fill="#0f172a"/>')
+                if (r, c) == rc_b:
+                    parts.append(f'<circle cx="{x+11}" cy="{y+11}" r="5.5" fill="#2563eb" stroke="#ffffff" stroke-width="1.3"/>')
+        corners = [(14, 14), (86, 14), (86, 86), (14, 86)]
+        cx, cy = corners[corner_idx % 4]
+        parts.append(f'<circle cx="{cx}" cy="{cy}" r="4.5" fill="#d97706"/>')
+        if slash_fwd:
+            parts.append('<line x1="12" y1="88" x2="22" y2="78" stroke="#0f172a" stroke-width="2.2"/>')
+        else:
+            parts.append('<line x1="12" y1="78" x2="22" y2="88" stroke="#0f172a" stroke-width="2.2"/>')
+        return "".join(parts)
+
+    seq = [(snake[(a0 + i * a_step) % 9], b_path[i], (c0 + i) % 4, i % 2 == 0) for i in range(5)]
+    frames = [draw(*s) for s in seq]
+    aa, bb, cc, sf = seq[4]
+    alt_b = (1, 1) if bb != (1, 1) else (0, 0)
+    wrongs = [
+        wrap_option_svg(draw(snake[(a0 + 4 * a_step + 1) % 9], bb, cc, sf)),
+        wrap_option_svg(draw(aa, alt_b, cc, sf)),
+        wrap_option_svg(draw(aa, bb, (cc + 1) % 4, sf)),
+        wrap_option_svg(draw(aa, bb, cc, not sf)),
+    ]
+    opsi, kunci = pack_svg_options(wrap_option_svg(frames[4]), wrongs, rng)
+    return {
+        "subtest": "TIU",
+        "kategori": "Figural - Serial Gambar",
+        "soal": "Cermati perpindahan kotak hitam zig-zag, lingkaran biru diagonal, titik jingga sudut, dan garis miring pojok. Kelanjutan yang tepat adalah ...",
+        "svg": build_serial_svg(frames[:4]),
+        "opsi": opsi,
+        "kunci": kunci,
+        "skor": None,
+        "pembahasan": (
+            f"• Kotak hitam bergerak pola ular (+2 petak/langkah), lingkaran biru bolak-balik di diagonal utama.\n"
+            f"• Titik jingga berpindah 1 sudut CW tiap langkah dan tanda garis miring pojok kiri bawah berbalik arah setiap langkah.\n"
+            f"Gambar yang akurat seluruh elemennya adalah {kunci}."
+        ),
+    }
+
+
+def serial_hots_nested_layers(pkg_idx, rng):
+    """13 (HOTS Serial). Tiga lapis konsentris: palang luar CW, palang tengah CCW, jumlah titik 1..4 siklik."""
+    rot_out_0 = (pkg_idx * 45) % 360
+    rot_in_0 = (pkg_idx * 45 + 90) % 360
+    pip0 = pkg_idx % 4
+
+    def draw(out_deg, in_deg, pip_cnt, pip_blue):
+        parts = [
+            f'<g transform="rotate({out_deg} 50 50)">'
+            '<rect x="16" y="16" width="68" height="68" rx="12" fill="none" stroke="#0f172a" stroke-width="2.2"/>'
+            '<rect x="46" y="11" width="8" height="10" fill="#0f172a"/>'
+            '</g>',
+            f'<g transform="rotate({in_deg} 50 50)">'
+            '<line x1="50" y1="24" x2="50" y2="76" stroke="#475569" stroke-width="2.2" stroke-dasharray="4 3"/>'
+            '<circle cx="50" cy="24" r="3.5" fill="#475569"/>'
+            '</g>',
+        ]
+        col = "#2563eb" if pip_blue else "#0f172a"
+        offsets = {
+            1: [(50, 50)],
+            2: [(44, 50), (56, 50)],
+            3: [(50, 43), (44, 54), (56, 54)],
+            4: [(44, 44), (56, 44), (44, 56), (56, 56)],
+        }[pip_cnt]
+        for px, py in offsets:
+            parts.append(f'<circle cx="{px}" cy="{py}" r="3.8" fill="{col}"/>')
+        return "".join(parts)
+
+    seq = [
+        ((rot_out_0 + i * 90) % 360, (rot_in_0 - i * 45) % 360, ((pip0 + i) % 4) + 1, i % 2 == 1)
+        for i in range(5)
+    ]
+    frames = [draw(*s) for s in seq]
+    oo, ii, pp, pb = seq[4]
+    wrongs = [
+        wrap_option_svg(draw((oo + 90) % 360, ii, pp, pb)),
+        wrap_option_svg(draw(oo, (ii + 45) % 360, pp, pb)),
+        wrap_option_svg(draw(oo, ii, (pp % 4) + 1, pb)),
+        wrap_option_svg(draw(oo, ii, pp, not pb)),
+    ]
+    opsi, kunci = pack_svg_options(wrap_option_svg(frames[4]), wrongs, rng)
+    return {
+        "subtest": "TIU",
+        "kategori": "Figural - Serial Gambar",
+        "soal": "Tiga aturan bekerja bersamaan pada bangun luar bertakik, garis putus-putus dalam, dan titik pusat. Gambar kelima yang benar adalah ...",
+        "svg": build_serial_svg(frames[:4]),
+        "opsi": opsi,
+        "kunci": kunci,
+        "skor": None,
+        "pembahasan": (
+            f"1) Takik kotak luar berputar +90° searah jarum jam.\n"
+            f"2) Garis putus-putus berputar 45° berlawanan arah jarum jam.\n"
+            f"3) Jumlah titik inti naik siklik 1→2→3→4→1 sambil berganti warna hitam/biru.\n"
+            f"Opsi tepat adalah {kunci}."
+        ),
+    }
+
+
+def matrix_hots_xor_rotate(pkg_idx, rng):
+    """9 (HOTS Matrix). Col 3 = (Col 1 XOR Col 2) lalu dirotasi 90° CW + paritas titik pusat."""
+    def rot_cw(mask):
+        # bits 0=N, 1=E, 2=S, 3=W -> N->E(1), E->S(2), S->W(3), W->N(0)
+        res = 0
+        for b in range(4):
+            if mask & (1 << b):
+                res |= (1 << ((b + 1) % 4))
+        return res
+
+    def rot_ccw(mask):
+        res = 0
+        for b in range(4):
+            if mask & (1 << b):
+                res |= (1 << ((b - 1) % 4))
+        return res
+
+    def draw(mask, odd_fill):
+        parts = ['<circle cx="50" cy="50" r="30" fill="none" stroke="#cbd5e1" stroke-width="1.4"/>']
+        coords = [(50, 50, 50, 18), (50, 50, 82, 50), (50, 50, 50, 82), (50, 50, 18, 50)]
+        tips = [(50, 18), (82, 50), (50, 82), (18, 50)]
+        for b in range(4):
+            if mask & (1 << b):
+                x1, y1, x2, y2 = coords[b]
+                tx, ty = tips[b]
+                parts.append(f'<line x1="{x1}" y1="{y1}" x2="{x2}" y2="{y2}" stroke="#0f172a" stroke-width="3.4" stroke-linecap="round"/>')
+                parts.append(f'<circle cx="{tx}" cy="{ty}" r="4.2" fill="#2563eb"/>')
+        pop = bin(mask).count("1")
+        fill = "#0f172a" if odd_fill else "#ffffff"
+        parts.append(f'<circle cx="50" cy="50" r="6" fill="{fill}" stroke="#0f172a" stroke-width="2"/>')
+        return "".join(parts)
+
+    # Pick non-trivial masks where XOR is non-zero and not invariant under 90deg rot
+    candidates = [1, 2, 3, 4, 6, 7, 8, 9, 11, 12, 13, 14]
+    rows = []
+    for _ in range(50):
+        rows = []
+        ok = True
+        for r in range(3):
+            m1 = rng.choice(candidates)
+            m2 = rng.choice(candidates)
+            xr = m1 ^ m2
+            if xr in (0, 5, 10, 15) or (m1 & m2) == 0:  # avoid 0, 180-sym, or disjoint XOR==OR
+                ok = False
+                break
+            m3 = rot_cw(xr)
+            m_or = rot_cw(m1 | m2)
+            if m3 in (xr, rot_ccw(xr), m_or):
+                ok = False
+                break
+            rows.append([m1, m2, m3])
+        if ok:
+            break
+
+    cells = []
+    for r in range(3):
+        for c in range(3):
+            m = rows[r][c]
+            odd = (bin(m).count("1") % 2 == 1)
+            cells.append(draw(m, odd))
+
+    m1_t, m2_t, ans_m = rows[2]
+    ans_xr = m1_t ^ m2_t
+    ans_odd = (bin(ans_m).count("1") % 2 == 1)
+    # Build 4 guaranteed distinct (mask, odd) wrong variants
+    cand_variants = [
+        (ans_xr, ans_odd),
+        (rot_ccw(ans_xr), ans_odd),
+        (rot_cw(m1_t | m2_t), (bin(rot_cw(m1_t | m2_t)).count("1") % 2 == 1)),
+        (ans_m, not ans_odd),
+        (ans_xr, not ans_odd),
+        (rot_cw(ans_m), bin(rot_cw(ans_m)).count("1") % 2 == 1),
+    ]
+    wrongs = []
+    seen_vars = {(ans_m, ans_odd)}
+    for vm, vo in cand_variants:
+        if (vm, vo) not in seen_vars:
+            seen_vars.add((vm, vo))
+            wrongs.append(wrap_option_svg(draw(vm, vo)))
+        if len(wrongs) == 4:
+            break
+    opsi, kunci = pack_svg_options(wrap_option_svg(cells[8]), wrongs, rng)
+    return {
+        "subtest": "TIU",
+        "kategori": "Figural - Penalaran Matriks",
+        "soal": "Pada tiap baris, Kolom 3 dibentuk dari penggabungan bersyarat Kolom 1 dan Kolom 2 lalu dirotasi, dengan warna titik pusat sesuai paritas jumlah tangkai. Gambar (?) adalah ...",
+        "svg": build_matrix_svg(cells[:8]),
+        "opsi": opsi,
+        "kunci": kunci,
+        "skor": None,
+        "pembahasan": (
+            f"Aturan 2 tahap tiap baris: (1) Terapkan XOR pada tangkai Kolom 1 dan Kolom 2 (tangkai di posisi sama saling menghapus); "
+            f"(2) Putar hasilnya 90° searah jarum jam; (3) Titik pusat berwarna hitam bila jumlah tangkai ganjil, putih bila genap. Jawaban benar adalah {kunci}."
+        ),
+    }
+
+
+def matrix_hots_latin_dual_attr(pkg_idx, rng):
+    """10 (HOTS Matrix). Latin Square 4 atribut: Bentuk x Isian x Titik Sudut x Jumlah Pips (1..3)."""
+    shapes = ["circle", "square", "diamond"]
+    fills = ["plain", "blue", "dark"]
+    corners = [(20, 20), (80, 20), (80, 80)]
+    pips_list = [1, 2, 3]
+    rng.shuffle(shapes)
+    rng.shuffle(fills)
+    rng.shuffle(corners)
+    rng.shuffle(pips_list)
+
+    def draw(sh, fl, cr, pip):
+        fill_hex = {"plain": "#ffffff", "blue": "#93c5fd", "dark": "#1e293b"}[fl]
+        pip_hex = "#ffffff" if fl == "dark" else "#0f172a"
+        parts = []
+        if sh == "circle":
+            parts.append(f'<circle cx="50" cy="50" r="26" fill="{fill_hex}" stroke="#0f172a" stroke-width="2.4"/>')
+        elif sh == "square":
+            parts.append(f'<rect x="24" y="24" width="52" height="52" rx="4" fill="{fill_hex}" stroke="#0f172a" stroke-width="2.4"/>')
+        else:
+            parts.append(f'<polygon points="50,20 80,50 50,80 20,50" fill="{fill_hex}" stroke="#0f172a" stroke-width="2.4"/>')
+        cx, cy = cr
+        parts.append(f'<polygon points="{cx},{cy-6} {cx+6},{cy+4} {cx-6},{cy+4}" fill="#d97706" stroke="#0f172a" stroke-width="1"/>')
+        pts = {1: [(50, 50)], 2: [(43, 50), (57, 50)], 3: [(50, 42), (43, 55), (57, 55)]}[pip]
+        for px, py in pts:
+            parts.append(f'<circle cx="{px}" cy="{py}" r="3.6" fill="{pip_hex}"/>')
+        return "".join(parts)
+
+    cells = []
+    ans_attrs = None
+    for r in range(3):
+        for c in range(3):
+            sh = shapes[(r + c) % 3]
+            fl = fills[(r + 2 * c) % 3]
+            cr = corners[(2 * r + c) % 3]
+            pp = pips_list[(r + c + 1) % 3]
+            cells.append(draw(sh, fl, cr, pp))
+            if r == 2 and c == 2:
+                ans_attrs = (sh, fl, cr, pp)
+
+    sh_a, fl_a, cr_a, pp_a = ans_attrs
+    alt_sh = [s for s in shapes if s != sh_a][0]
+    alt_fl = [f for f in fills if f != fl_a][0]
+    alt_cr = [x for x in corners if x != cr_a][0]
+    alt_pp = [p for p in pips_list if p != pp_a][0]
+    wrongs = [
+        wrap_option_svg(draw(alt_sh, fl_a, cr_a, pp_a)),
+        wrap_option_svg(draw(sh_a, alt_fl, cr_a, pp_a)),
+        wrap_option_svg(draw(sh_a, fl_a, alt_cr, pp_a)),
+        wrap_option_svg(draw(sh_a, fl_a, cr_a, alt_pp)),
+    ]
+    opsi, kunci = pack_svg_options(wrap_option_svg(cells[8]), wrongs, rng)
+    return {
+        "subtest": "TIU",
+        "kategori": "Figural - Penalaran Matriks",
+        "soal": "Setiap baris dan kolom matriks 3×3 berikut wajib memuat tepat satu kali setiap variasi: bentuk luar, warna isian, segitiga jingga sudut, dan jumlah titik dalam (1/2/3). Gambar (?) adalah ...",
+        "svg": build_matrix_svg(cells[:8]),
+        "opsi": opsi,
+        "kunci": kunci,
+        "skor": None,
+        "pembahasan": (
+            f"Gunakan eliminasi Latin Square 4 atribut pada Baris 3 dan Kolom 3 untuk mengunci bentuk ({sh_a}), isian ({fl_a}), sudut segitiga, dan jumlah titik ({pp_a}). "
+            f"Keempat atribut tersebut hanya terpenuhi oleh {kunci}."
+        ),
+    }
+
+
+def matrix_hots_count_parity_shift(pkg_idx, rng):
+    """11 (HOTS Matrix). Jumlah juring Col 3 = ((c1 + c2 - 1) % 4) + 1, posisi mulai rotasi +1 tiap baris, warna berdasar ganjil/genap."""
+    def draw(count, start_q, is_blue):
+        fill = "#2563eb" if is_blue else "#0f172a"
+        parts = ['<circle cx="50" cy="50" r="28" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>']
+        for k in range(count):
+            q = (start_q + k) % 4
+            a1 = math.radians(q * 90 - 90)
+            a2 = math.radians((q + 1) * 90 - 90)
+            x1, y1 = 50 + 28 * math.cos(a1), 50 + 28 * math.sin(a1)
+            x2, y2 = 50 + 28 * math.cos(a2), 50 + 28 * math.sin(a2)
+            parts.append(f'<path d="M 50 50 L {x1:.1f} {y1:.1f} A 28 28 0 0 1 {x2:.1f} {y2:.1f} Z" fill="{fill}" stroke="#ffffff" stroke-width="1.2"/>')
+        parts.append('<line x1="22" y1="50" x2="78" y2="50" stroke="#0f172a" stroke-width="1.3"/>')
+        parts.append('<line x1="50" y1="22" x2="50" y2="78" stroke="#0f172a" stroke-width="1.3"/>')
+        return "".join(parts)
+
+    c1_vals = [1, 2, 3]
+    c2_vals = [2, 3, 1]
+    rng.shuffle(c1_vals)
+    rng.shuffle(c2_vals)
+    cells = []
+    ans = None
+    for r in range(3):
+        c1, c2 = c1_vals[r], c2_vals[r]
+        c3 = ((c1 + c2 - 1) % 4) + 1
+        q1 = (pkg_idx + r) % 4
+        q2 = (q1 + 1) % 4
+        q3 = (q2 + 1) % 4
+        for cnt, qq in ((c1, q1), (c2, q2), (c3, q3)):
+            is_blue = (cnt % 2 == 0)
+            cells.append(draw(cnt, qq, is_blue))
+            if r == 2 and cnt == c3 and qq == q3:
+                ans = (cnt, qq, is_blue)
+
+    ac, aq, ab = ans
+    alt_c = 1 if ac != 1 else 2
+    wrongs = [
+        wrap_option_svg(draw(ac, (aq + 1) % 4, ab)),
+        wrap_option_svg(draw(ac, aq, not ab)),
+        wrap_option_svg(draw(alt_c, aq, alt_c % 2 == 0)),
+        wrap_option_svg(draw(alt_c, (aq + 2) % 4, alt_c % 2 == 0)),
+    ]
+    opsi, kunci = pack_svg_options(wrap_option_svg(cells[8]), wrongs, rng)
+    return {
+        "subtest": "TIU",
+        "kategori": "Figural - Penalaran Matriks",
+        "soal": "Amati pola jumlah sektor terarsir, pergeseran sudut mulai searah jarum jam antar-kolom, dan aturan warna (hitam = ganjil, biru = genap). Gambar (?) adalah ...",
+        "svg": build_matrix_svg(cells[:8]),
+        "opsi": opsi,
+        "kunci": kunci,
+        "skor": None,
+        "pembahasan": (
+            f"Jumlah sektor Kolom 3 mengikuti penjumlahan siklik (Kolom 1 + Kolom 2) dalam modulo 4 (nilai 1..4) menjadi {ac} sektor ({'biru genap' if ab else 'hitam ganjil'}), "
+            f"dengan posisi awal bergeser +90° CW dari Kolom 2. Pilihan tepat adalah {kunci}."
+        ),
+    }
+
+
 SERIAL_POOL = [
     serial_dual_hands,
     serial_grid_tokens,
@@ -1129,6 +1528,9 @@ SERIAL_POOL = [
     serial_nested_swap,
     serial_tetromino_sweep,
     serial_scale_cross,
+    serial_hots_orbit_toggle,
+    serial_hots_dual_grid_xor,
+    serial_hots_nested_layers,
 ]
 
 MATRIX_POOL = [
@@ -1140,19 +1542,22 @@ MATRIX_POOL = [
     matrix_row_rotation,
     matrix_visual_addition,
     matrix_latin_hatch,
+    matrix_hots_xor_rotate,
+    matrix_hots_latin_dual_attr,
+    matrix_hots_count_parity_shift,
 ]
 
 PACKAGE_FIGURAL_SCHEDULE = [
-    ((0, 1, 2), (0, 3)),  # P01
-    ((3, 4, 5), (1, 5)),  # P02
-    ((6, 7, 8), (2, 4)),  # P03
-    ((9, 0, 3), (6, 7)),  # P04
-    ((1, 4, 6), (0, 1)),  # P05
-    ((2, 5, 7), (3, 2)),  # P06
-    ((8, 9, 0), (4, 5)),  # P07
-    ((1, 3, 6), (7, 6)),  # P08
-    ((2, 4, 8), (0, 4)),  # P09
-    ((5, 7, 9), (1, 3)),  # P10
+    ((10, 11, 2), (8, 9)),   # P01
+    ((11, 12, 4), (9, 10)),  # P02
+    ((10, 12, 7), (8, 10)),  # P03
+    ((10, 11, 8), (8, 4)),   # P04
+    ((11, 12, 6), (9, 0)),   # P05
+    ((10, 12, 9), (10, 1)),  # P06
+    ((10, 11, 3), (8, 7)),   # P07
+    ((11, 12, 1), (9, 5)),   # P08
+    ((10, 12, 5), (10, 2)),  # P09
+    ((10, 11, 0), (8, 9)),   # P10
 ]
 
 
@@ -1166,8 +1571,16 @@ def generate_package_figural(pkg_idx, rng):
             items.append(MATRIX_POOL[mi](pkg_idx, rng))
         return items
 
-    s_idxs = rng.sample(range(len(SERIAL_POOL)), 3)
-    m_idxs = rng.sample(range(len(MATRIX_POOL)), 2)
+    # Paket 11-100: at least 2 HOTS Serial (10..12) + 1 classic Serial (0..9), and >= 1 HOTS Matrix (8..10)
+    hots_s = rng.sample([10, 11, 12], 2)
+    extra_s = [rng.choice(list(range(10)))]
+    s_idxs = hots_s + extra_s
+    rng.shuffle(s_idxs)
+
+    hots_m = rng.sample([8, 9, 10], 1 if pkg_idx % 2 == 1 else 2)
+    m_idxs = hots_m + ([rng.choice(list(range(8)))] if len(hots_m) == 1 else [])
+    rng.shuffle(m_idxs)
+
     items = []
     for slot, si in enumerate(s_idxs):
         items.append(SERIAL_POOL[si](pkg_idx + slot * 11, rng))
