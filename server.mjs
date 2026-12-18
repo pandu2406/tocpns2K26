@@ -6,6 +6,7 @@ import {
   getHistoryBackendName,
   getLanAddresses,
   handleHttpRequest,
+  isAdminConfigured,
 } from "./lib/app_handler.mjs";
 
 const server = http.createServer((req, res) => {
@@ -24,6 +25,11 @@ server.listen(PORT, HOST, () => {
   if (BASE_PATH) {
     console.log(`  - Subpath: http://localhost:${PORT}${BASE_PATH}/`);
   }
+  console.log(
+    `  - Admin  : http://localhost:${PORT}${BASE_PATH}/admin (protected: ${
+      isAdminConfigured() ? "yes" : "NOT CONFIGURED"
+    })`
+  );
   for (const item of getLanAddresses()) {
     console.log(`  - LAN (${item.name}): ${item.url}`);
   }

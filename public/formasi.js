@@ -1,4 +1,4 @@
-import { getHistory, getPrefs, savePrefs } from "./storage.js";
+import { getPrefs, savePrefs } from "./storage.js";
 
 const formasiState = {
   loaded: false,
@@ -38,12 +38,6 @@ function esc(str) {
 
 function fmtInt(n) {
   return Number(n || 0).toLocaleString("id-ID");
-}
-
-function getBestUserScore() {
-  const hist = getHistory();
-  if (!hist || hist.length === 0) return null;
-  return Math.max(...hist.map((h) => h.scores?.total || 0));
 }
 
 function setTargetInstansi(instansi, jabatan = "") {
@@ -102,7 +96,6 @@ function populateDropdowns() {
 function renderFormasiHeaderStats() {
   const ov = formasiState.overview;
   if (!ov) return;
-  const best = getBestUserScore();
   const prefs = getPrefs();
   const currentTarget = prefs.identity?.instansi || "";
 
@@ -111,15 +104,14 @@ function renderFormasiHeaderStats() {
   $("f-stat-baris").textContent = fmtInt(ov.totals.masterRows);
 
   const banner = $("formasi-user-benchmark");
-  if (best !== null || currentTarget) {
+  if (currentTarget) {
     banner.classList.remove("hidden");
     banner.innerHTML = `
       <div>
-        <strong>Bekal Skor Tryout Anda:</strong>
-        ${best !== null ? `Skor Tertinggi <span class="pill pill-info">${best} / 550</span>` : "Belum ada riwayat tryout selesai"}
-        ${currentTarget ? ` • Target Tujuan Tersimpan: <strong>${esc(currentTarget)}</strong>` : ""}
+        <strong>Target Formasi Tersimpan:</strong>
+        <strong>${esc(currentTarget)}</strong>
       </div>
-      <span class="muted small">Bandingkan skor Anda dengan kolom Estimasi Target Aman SKD 2026 (+10%) pada tab Ringkasan / Passing Grade.</span>
+      <span class="muted small">Lihat kolom Estimasi Target Aman SKD 2026 (+10%) pada tab Ringkasan / Passing Grade.</span>
     `;
   } else {
     banner.classList.add("hidden");

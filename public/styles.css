@@ -1888,3 +1888,38 @@ kbd {
     color: #000000;
   }
 }
+
+/* Admin Login Gate & Mode Badge */
+.admin-login-wrap {
+  display: flex;
+  justify-content: center;
+  padding: 24px 0 40px;
+}
+
+.admin-login-card {
+  width: 100%;
+  max-width: 460px;
+  padding: 26px 24px;
+}
+
+.admin-login-card h2 {
+  margin: 10px 0 6px;
+  font-size: 1.25rem;
+}
+
+.admin-error-box {
+  margin-bottom: 12px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  border: 1px solid var(--danger);
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.pill-admin {
+  background: var(--primary-soft);
+  color: var(--primary);
+  border: 1px solid var(--primary);
+}

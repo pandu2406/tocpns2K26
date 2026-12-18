@@ -24,7 +24,7 @@
           <nav class="tab-nav" aria-label="Navigasi Utama">
             <button type="button" class="tab-btn active" data-nav="dashboard">Daftar Paket</button>
             <button type="button" class="tab-btn" data-nav="formasi">Info Formasi 2026</button>
-            <button type="button" class="tab-btn" data-nav="history">Riwayat &amp; Analisis Nilai</button>
+            <button type="button" id="tab-btn-history" class="tab-btn hidden" data-nav="history">Riwayat &amp; Analisis Nilai</button>
           </nav>
           <button type="button" id="theme-toggle-btn" class="icon-btn" title="Ubah Tema Terang/Gelap" aria-label="Ubah Tema">
             <span id="theme-icon">🌙</span>
@@ -41,7 +41,7 @@
           <h2>100 Paket Tryout SKD dengan Auto-Flip &amp; Analisis Nilai</h2>
           <p>
             Tersedia <strong>100 paket lengkap</strong> (masing-masing 110 soal: 30 TWK, 35 TIU termasuk Figural SVG, dan 45 TKP skala 1–5)
-            serta penyimpanan riwayat permanen untuk melacak tren skor dan penguasaan 20 sub-materi.
+            dengan sistem skor dan passing grade standar CAT BKN serta pembahasan lengkap setelah ujian selesai.
             Setiap run otomatis mengacak urutan soal dan opsi A–E dengan seed kriptografis baru.
           </p>
         </div>
@@ -52,14 +52,14 @@
             <span class="stat-note">11.000 Slot • 3.350 Unik</span>
           </div>
           <div class="stat-box">
-            <span class="stat-label">Total Run Selesai</span>
-            <strong class="stat-value" id="stat-total-runs">0</strong>
-            <span class="stat-note">Tersimpan Permanen</span>
+            <span class="stat-label" id="stat-box-2-label">Format CAT</span>
+            <strong class="stat-value" id="stat-total-runs">110 Soal</strong>
+            <span class="stat-note" id="stat-box-2-note">30 TWK • 35 TIU • 45 TKP</span>
           </div>
           <div class="stat-box">
-            <span class="stat-label">Skor Tertinggi</span>
-            <strong class="stat-value" id="stat-best-score">—</strong>
-            <span class="stat-note" id="stat-pass-rate">Belum ada riwayat</span>
+            <span class="stat-label" id="stat-box-3-label">Passing Grade</span>
+            <strong class="stat-value" id="stat-best-score">65 / 80 / 166</strong>
+            <span class="stat-note" id="stat-pass-rate">100 Menit • Skor Maks 550</span>
           </div>
         </div>
       </section>
@@ -126,7 +126,7 @@
               <option value="HOTS+">HOTS+</option>
               <option value="Prediksi 2026">Prediksi 2026</option>
             </select>
-            <select id="pkg-status-filter">
+            <select id="pkg-status-filter" class="hidden">
               <option value="">Semua Status</option>
               <option value="untried">Belum Dicoba</option>
               <option value="tried">Sudah Dicoba</option>

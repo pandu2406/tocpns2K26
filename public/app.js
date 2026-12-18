@@ -5,22 +5,21 @@ import {
   sampleCrossPackageQuestions,
 } from "./shuffle.js";
 import {
+  checkAdminSession,
   clearActiveSession,
-  clearAllHistory,
-  deleteHistoryEntry,
-  getAllRunMeta,
-  getHistory,
-  getPackageRunMeta,
+  clearAllAdminHistory,
+  deleteAdminHistoryEntry,
+  fetchAdminHistory,
   getPrefs,
   loadActiveSession,
-  recordRunFinish,
-  recordRunStart,
+  loginAdmin,
+  logoutAdmin,
+  purgeClientHistoryCache,
   saveActiveSession,
-  saveHistoryEntry,
   savePrefs,
-  syncHistoryFromServer,
+  submitHistoryEntry,
 } from "./storage.js";
-import { renderAnalyticsView } from "./analytics.js";
+import { renderAdminLoginView, renderAnalyticsView } from "./analytics.js";
 import { initFormasiView } from "./formasi.js";
 
 const FORMASI_CONFIG = {
@@ -62,10 +61,69 @@ const state = {
   pkgStatus: "",
   serverSynced: false,
   historyBackend: "file",
+  isAdmin: false,
+  adminConfigured: true,
+  adminHistory: [],
+  adminLoginError: "",
+  adminSubmitting: false,
   prefs: getPrefs(),
 };
 
 const $ = (id) => document.getElementById(id);
+
+function applyAdminUiVisibility() {
+  $("tab-btn-history")?.classList.toggle("hidden", !state.isAdmin);
+  $("pkg-status-filter")?.classList.toggle("hidden", !state.isAdmin);
+  if (!state.isAdmin) {
+    state.pkgStatus = "";
+    if ($("pkg-status-filter")) $("pkg-status-filter").value = "";
+  }
+}
+
+function buildAdminRunsMeta(items) {
+  const runs = {};
+  for (const item of items || []) {
+    const pid = item?.packageId;
+    if (!pid) continue;
+    if (!runs[pid]) {
+      runs[pid] = {
+        count: 0,
+        bestScore: null,
+        lastPassed: null,
+        lastAttemptAt: null,
+        lastSeed: null,
+      };
+    }
+    const g = runs[pid];
+    g.count += 1;
+    const tot = Number(item.scores?.total || 0);
+    g.bestScore = g.bestScore === null ? tot : Math.max(g.bestScore, tot);
+    if (!g.lastAttemptAt || Date.parse(item.finishedAt || 0) >= Date.parse(g.lastAttemptAt)) {
+      g.lastAttemptAt = item.finishedAt;
+      g.lastPassed = Boolean(item.passed);
+      if (item.seed) g.lastSeed = item.seed;
+    }
+  }
+  return runs;
+}
+
+async function loadAdminHistoryFromServer() {
+  const res = await fetchAdminHistory();
+  if (res.unauthorized) {
+    state.isAdmin = false;
+    state.adminHistory = [];
+    state.serverSynced = false;
+    state.adminLoginError = "Sesi admin berakhir. Silakan login kembali.";
+    applyAdminUiVisibility();
+    return res;
+  }
+  state.serverSynced = Boolean(res.synced);
+  if (res.backend) state.historyBackend = res.backend;
+  if (res.synced) {
+    state.adminHistory = res.items || [];
+  }
+  return res;
+}
 
 function escapeHtml(str) {
   return String(str)
@@ -145,20 +203,32 @@ async function fetchAllPackages() {
 // ---------------- DASHBOARD ----------------
 function renderDashboard() {
   if (!state.manifest) return;
-  const runsMeta = getAllRunMeta();
-  const history = getHistory();
+  const history = state.isAdmin ? state.adminHistory : [];
+  const runsMeta = state.isAdmin ? buildAdminRunsMeta(history) : {};
 
-  const totalRuns = history.length;
-  $("stat-total-runs").textContent = String(totalRuns);
+  if (state.isAdmin) {
+    const totalRuns = history.length;
+    if ($("stat-box-2-label")) $("stat-box-2-label").textContent = "Total Run Selesai";
+    $("stat-total-runs").textContent = String(totalRuns);
+    if ($("stat-box-2-note")) $("stat-box-2-note").textContent = "Data Server (Mode Admin)";
+    if ($("stat-box-3-label")) $("stat-box-3-label").textContent = "Skor Tertinggi";
 
-  if (history.length > 0) {
-    const best = Math.max(...history.map((h) => h.scores.total));
-    const passedCount = history.filter((h) => h.passed).length;
-    $("stat-best-score").textContent = `${best}/550`;
-    $("stat-pass-rate").textContent = `${passedCount}/${totalRuns} Lulus PG`;
+    if (history.length > 0) {
+      const best = Math.max(...history.map((h) => h.scores.total));
+      const passedCount = history.filter((h) => h.passed).length;
+      $("stat-best-score").textContent = `${best}/550`;
+      $("stat-pass-rate").textContent = `${passedCount}/${totalRuns} Lulus PG`;
+    } else {
+      $("stat-best-score").textContent = "—";
+      $("stat-pass-rate").textContent = "Belum ada riwayat";
+    }
   } else {
-    $("stat-best-score").textContent = "—";
-    $("stat-pass-rate").textContent = "Belum ada riwayat";
+    if ($("stat-box-2-label")) $("stat-box-2-label").textContent = "Format CAT";
+    $("stat-total-runs").textContent = "110 Soal";
+    if ($("stat-box-2-note")) $("stat-box-2-note").textContent = "30 TWK • 35 TIU • 45 TKP";
+    if ($("stat-box-3-label")) $("stat-box-3-label").textContent = "Passing Grade";
+    $("stat-best-score").textContent = "65 / 80 / 166";
+    $("stat-pass-rate").textContent = "100 Menit • Skor Maks 550";
   }
 
   // Resume Banner
@@ -180,9 +250,14 @@ function renderDashboard() {
   const passedPkgCount = allPackages.filter((p) => Boolean(runsMeta[p.id]?.lastPassed)).length;
   const progressStrip = $("pkg-progress-summary");
   if (progressStrip) {
-    progressStrip.innerHTML = `
-      <span>Progres 100 Paket: <strong>${triedPkgCount}/${allPackages.length}</strong> paket pernah dicoba • <strong>${passedPkgCount}</strong> paket lulus PG terakhir</span>
+    progressStrip.innerHTML = state.isAdmin
+      ? `
+      <span>Progres 100 Paket (Admin): <strong>${triedPkgCount}/${allPackages.length}</strong> paket pernah dicoba • <strong>${passedPkgCount}</strong> paket lulus PG terakhir</span>
       <span class="muted small">Menampilkan seri/filter aktif</span>
+    `
+      : `
+      <span>Tersedia <strong>${allPackages.length} Paket</strong> lengkap CAT SKD HOTS Pro v4 (30 TWK • 35 TIU • 45 TKP)</span>
+      <span class="muted small">Pilih seri atau level soal di bawah</span>
     `;
   }
 
@@ -200,10 +275,12 @@ function renderDashboard() {
       if (!hay.includes(qSearch)) return false;
     }
     if (state.pkgDifficulty && pkg.difficulty !== state.pkgDifficulty) return false;
-    const rm = runsMeta[pkg.id] || { count: 0, lastPassed: null };
-    if (state.pkgStatus === "untried" && rm.count > 0) return false;
-    if (state.pkgStatus === "tried" && rm.count === 0) return false;
-    if (state.pkgStatus === "passed" && !rm.lastPassed) return false;
+    if (state.isAdmin) {
+      const rm = runsMeta[pkg.id] || { count: 0, lastPassed: null };
+      if (state.pkgStatus === "untried" && rm.count > 0) return false;
+      if (state.pkgStatus === "tried" && rm.count === 0) return false;
+      if (state.pkgStatus === "passed" && !rm.lastPassed) return false;
+    }
     return true;
   });
 
@@ -226,10 +303,11 @@ function renderDashboard() {
 
     const tierLabel = pkg.tier === "master" ? `<span class="spec-chip">Master Inti</span>` : `<span class="spec-chip">Seri ${pkg.series || 2}</span>`;
 
-    const runLine =
-      rm.count > 0
-        ? `Dijalankan <strong>${rm.count}×</strong> • Terbaik: <strong>${rm.bestScore ?? "—"}/550</strong>`
-        : "Belum pernah dicoba";
+    const runLine = !state.isAdmin
+      ? "110 Soal • Auto-Flip ⇄"
+      : rm.count > 0
+      ? `Dijalankan <strong>${rm.count}×</strong> • Terbaik: <strong>${rm.bestScore ?? "—"}/550</strong>`
+      : "Belum pernah dicoba";
 
     const card = document.createElement("article");
     card.className = "pkg-card";
@@ -253,7 +331,7 @@ function renderDashboard() {
       <div class="pkg-meta-footer">
         <div class="pkg-run-status">${runLine}</div>
         <button type="button" class="btn btn-primary btn-sm" data-start-pkg="${escapeHtml(pkg.id)}">
-          ${rm.count > 0 ? "Mulai Run Baru ⇄" : "Mulai Tryout →"}
+          ${state.isAdmin && rm.count > 0 ? "Mulai Run Baru ⇄" : "Mulai Tryout →"}
         </button>
       </div>
     `;
@@ -294,25 +372,95 @@ function renderDashboard() {
   }
 }
 
-// ---------------- HISTORY & ANALYTICS ----------------
+// ---------------- HISTORY & ANALYTICS (ADMIN ONLY) ----------------
 function renderHistory() {
+  if (!state.isAdmin) {
+    renderAdminLoginView({
+      configured: state.adminConfigured,
+      errorMessage: state.adminLoginError,
+      isSubmitting: state.adminSubmitting,
+      onLogin: async (password) => {
+        state.adminSubmitting = true;
+        state.adminLoginError = "";
+        renderHistory();
+        try {
+          const loginRes = await loginAdmin(password);
+          if (!loginRes.ok) {
+            state.adminLoginError = loginRes.error || "Password admin salah.";
+            return;
+          }
+          state.isAdmin = true;
+          state.adminLoginError = "";
+          applyAdminUiVisibility();
+          await loadAdminHistoryFromServer();
+          renderDashboard();
+        } finally {
+          state.adminSubmitting = false;
+          renderHistory();
+        }
+      },
+      onBackToDashboard: () => {
+        renderDashboard();
+        showView("dashboard");
+      },
+    });
+    return;
+  }
+
   renderAnalyticsView({
     manifest: state.manifest,
-    history: getHistory(),
+    history: state.adminHistory,
     serverSynced: state.serverSynced,
     historyBackend: state.historyBackend,
     onOpenReview: (idOrIdx) => reopenHistoryResult(idOrIdx),
     onDeleteEntry: async (id) => {
-      const res = await deleteHistoryEntry(id);
-      state.serverSynced = res.synced;
-      if (res.backend) state.historyBackend = res.backend;
+      const res = await deleteAdminHistoryEntry(id);
+      if (res.unauthorized) {
+        state.isAdmin = false;
+        state.adminHistory = [];
+        state.adminLoginError = "Sesi admin berakhir. Silakan login kembali.";
+        applyAdminUiVisibility();
+        renderHistory();
+        renderDashboard();
+        return;
+      }
+      if (res.ok) {
+        state.adminHistory = state.adminHistory.filter((it) => it.id !== id);
+        if (res.backend) state.historyBackend = res.backend;
+      }
       renderHistory();
       renderDashboard();
     },
     onClearAll: async () => {
-      await clearAllHistory();
+      const res = await clearAllAdminHistory();
+      if (res.unauthorized) {
+        state.isAdmin = false;
+        state.adminHistory = [];
+        state.adminLoginError = "Sesi admin berakhir. Silakan login kembali.";
+        applyAdminUiVisibility();
+      } else if (res.ok) {
+        state.adminHistory = [];
+      }
       renderHistory();
       renderDashboard();
+    },
+    onRefresh: async () => {
+      await loadAdminHistoryFromServer();
+      renderHistory();
+      renderDashboard();
+    },
+    onLogout: async () => {
+      await logoutAdmin();
+      state.isAdmin = false;
+      state.adminHistory = [];
+      state.serverSynced = false;
+      state.adminLoginError = "";
+      applyAdminUiVisibility();
+      if (window.location.search.includes("admin=")) {
+        window.history.replaceState({}, "", window.location.pathname);
+      }
+      renderDashboard();
+      showView("dashboard");
     },
     onStartPackage: (pkgId) => openPrestartModal(pkgId),
     onRerender: () => renderHistory(),
@@ -320,7 +468,8 @@ function renderHistory() {
 }
 
 async function reopenHistoryResult(idOrIdx) {
-  const hist = getHistory();
+  if (!state.isAdmin) return;
+  const hist = state.adminHistory;
   const entry =
     typeof idOrIdx === "number"
       ? hist[idOrIdx]
@@ -365,7 +514,9 @@ function openPrestartModal(targetId) {
   $("cfg-shuffle-options").checked = prefs.shuffleOptions !== false;
   $("cfg-auto-advance").checked = Boolean(prefs.autoAdvance);
 
-  const runMeta = getPackageRunMeta(targetId);
+  const runMeta = state.isAdmin
+    ? buildAdminRunsMeta(state.adminHistory)[targetId] || { count: 0, lastSeed: null }
+    : { count: 0, lastSeed: null };
 
   if (targetId === "cross") {
     $("prestart-badge").textContent = "Mode Ekstra • 110 Soal";
@@ -380,7 +531,7 @@ function openPrestartModal(targetId) {
   }
 
   $("prestart-run-info").innerHTML =
-    runMeta.count > 0
+    state.isAdmin && runMeta.count > 0
       ? `Anda sudah menjalankan paket ini <strong>${runMeta.count}×</strong> (Seed terakhir: <code>#${(
           runMeta.lastSeed >>> 0
         )
@@ -389,7 +540,7 @@ function openPrestartModal(targetId) {
           .padStart(8, "0")}</code>). Run berikutnya (<strong>Run #${
           runMeta.count + 1
         }</strong>) otomatis mengacak ulang urutan soal dan opsi jawaban.`
-      : `Ini akan menjadi <strong>Run #1</strong>. Urutan soal dan opsi jawaban otomatis di-flip dengan seed kriptografis baru.`;
+      : `Urutan soal dan opsi jawaban A–E otomatis di-flip dengan seed kriptografis baru pada setiap percobaan.`;
 
   $("modal-prestart").classList.remove("hidden");
 }
@@ -431,7 +582,9 @@ async function startNewExamFromConfig(e) {
 
   closePrestartModal();
 
-  const prevMeta = getPackageRunMeta(targetId);
+  const prevMeta = state.isAdmin
+    ? buildAdminRunsMeta(state.adminHistory)[targetId] || { count: 0, lastSeed: null }
+    : { count: 0, lastSeed: null };
   let title = "";
   let rawQuestions = [];
   let sampleSeed = null;
@@ -451,10 +604,10 @@ async function startNewExamFromConfig(e) {
     mode: flipMode,
     shuffleOptions,
     previousSeed: prevMeta.lastSeed,
-    previousOrderSignature: prevMeta.lastOrderSignature,
+    previousOrderSignature: null,
   });
 
-  const runNumber = recordRunStart(targetId, flipped.seed, flipped.orderSignature);
+  const runNumber = (prevMeta.count || 0) + 1;
   const minutes = Number(timerMode);
   const remainingSeconds = minutes > 0 ? minutes * 60 : null;
   const noPeserta = rawNo || `CAT-2026-${flipped.seedHex.slice(0, 4)}`;
@@ -819,10 +972,12 @@ async function finalizeExam() {
     passed,
   };
 
-  recordRunFinish(ex.packageId, scores.total, passed);
-  const saveRes = await saveHistoryEntry(resultRecord);
+  const saveRes = await submitHistoryEntry(resultRecord);
   state.serverSynced = saveRes.savedToServer;
   if (saveRes.backend) state.historyBackend = saveRes.backend;
+  if (state.isAdmin && saveRes.savedToServer) {
+    state.adminHistory = [resultRecord, ...state.adminHistory];
+  }
   clearActiveSession();
 
   state.lastResult = {
@@ -1208,12 +1363,21 @@ function bindEvents() {
     });
   });
 
-  // Keyboard shortcuts during exam
+  // Keyboard shortcuts (hidden admin shortcut outside exam + exam shortcuts)
   document.addEventListener("keydown", (e) => {
-    if (!state.exam) return;
     if (!$("modal-finish").classList.contains("hidden")) return;
     if (!$("modal-prestart").classList.contains("hidden")) return;
     if (e.target && ["INPUT", "TEXTAREA", "SELECT"].includes(e.target.tagName)) return;
+
+    if (!state.exam && e.ctrlKey && e.shiftKey && e.key.toUpperCase() === "L") {
+      e.preventDefault();
+      state.adminLoginError = "";
+      renderHistory();
+      showView("history");
+      return;
+    }
+
+    if (!state.exam) return;
 
     const k = e.key.toUpperCase();
     const mapNum = { "1": "A", "2": "B", "3": "C", "4": "D", "5": "E" };
@@ -1239,12 +1403,22 @@ function bindEvents() {
 async function init() {
   applyTheme(state.prefs.theme || "light");
   applyFontSize(state.prefs.fontSize || 16);
+  purgeClientHistoryCache();
   bindEvents();
+  const wantsAdmin = new URLSearchParams(window.location.search).get("admin") === "1";
   try {
-    const [, syncRes] = await Promise.all([fetchManifest(), syncHistoryFromServer()]);
-    state.serverSynced = Boolean(syncRes?.synced);
-    if (syncRes?.backend) state.historyBackend = syncRes.backend;
+    const [, sessionRes] = await Promise.all([fetchManifest(), checkAdminSession()]);
+    state.isAdmin = Boolean(sessionRes?.authenticated);
+    state.adminConfigured = sessionRes?.configured !== false;
+    applyAdminUiVisibility();
+    if (state.isAdmin) {
+      await loadAdminHistoryFromServer();
+    }
     renderDashboard();
+    if (wantsAdmin) {
+      renderHistory();
+      showView("history");
+    }
   } catch (err) {
     $("packages-grid").innerHTML = `<div class="card" style="color:var(--danger);">Gagal memuat data soal: ${escapeHtml(
       err.message

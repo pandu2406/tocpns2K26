@@ -13,6 +13,16 @@
       "source": "/tryoutcpns2026",
       "destination": "/tryoutcpns2026/",
       "permanent": false
+    },
+    {
+      "source": "/tryoutcpns2026/admin",
+      "destination": "/tryoutcpns2026/?admin=1",
+      "permanent": false
+    },
+    {
+      "source": "/tryoutcpns2026/admin/",
+      "destination": "/tryoutcpns2026/?admin=1",
+      "permanent": false
     }
   ],
   "rewrites": [

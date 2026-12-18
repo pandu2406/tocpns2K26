@@ -339,6 +339,75 @@ function renderHeatmap(manifest, allHistory) {
   `;
 }
 
+export function renderAdminLoginView({
+  configured = true,
+  errorMessage = "",
+  isSubmitting = false,
+  onLogin,
+  onBackToDashboard,
+}) {
+  const root = document.getElementById("history-analytics-root");
+  if (!root) return;
+
+  root.innerHTML = `
+    <div class="admin-login-wrap">
+      <div class="card admin-login-card">
+        <span class="pill pill-admin">🔐 Akses Terbatas Khusus Admin</span>
+        <h2>Login Panel Riwayat &amp; Analisis Nilai</h2>
+        <p class="muted small" style="margin-top:0;">
+          Riwayat tryout seluruh peserta tersimpan aman di server dan tidak dapat dilihat oleh pengguna umum.
+          Masukkan password admin untuk memeriksa, menganalisis, atau mengekspor riwayat.
+        </p>
+
+        ${
+          !configured
+            ? `<div class="admin-error-box">Password admin (<code>HISTORY_ADMIN_PASSWORD</code>) belum dikonfigurasi pada server.</div>`
+            : ""
+        }
+        ${errorMessage ? `<div class="admin-error-box" id="admin-login-error">${esc(errorMessage)}</div>` : ""}
+
+        <form id="admin-login-form" class="prestart-form" style="margin-top:14px;">
+          <div class="form-group">
+            <label for="admin-password-input">Password Admin</label>
+            <input
+              type="password"
+              id="admin-password-input"
+              required
+              autocomplete="current-password"
+              placeholder="Masukkan password admin..."
+              ${!configured || isSubmitting ? "disabled" : ""}
+            />
+          </div>
+          <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px;">
+            <button type="button" id="btn-admin-back" class="btn btn-ghost">← Kembali</button>
+            <button type="submit" id="btn-admin-submit" class="btn btn-primary" ${
+              !configured || isSubmitting ? "disabled" : ""
+            }>
+              ${isSubmitting ? "Memeriksa..." : "Masuk Admin →"}
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("btn-admin-back")?.addEventListener("click", () => {
+    if (typeof onBackToDashboard === "function") onBackToDashboard();
+  });
+
+  const input = document.getElementById("admin-password-input");
+  if (input && configured && !isSubmitting) {
+    setTimeout(() => input.focus(), 30);
+  }
+
+  document.getElementById("admin-login-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const pw = input?.value || "";
+    if (!pw || typeof onLogin !== "function") return;
+    await onLogin(pw);
+  });
+}
+
 export function renderAnalyticsView({
   manifest,
   history,
@@ -347,6 +416,8 @@ export function renderAnalyticsView({
   onOpenReview,
   onDeleteEntry,
   onClearAll,
+  onRefresh,
+  onLogout,
   onStartPackage,
   onRerender,
 }) {
@@ -405,12 +476,15 @@ export function renderAnalyticsView({
         <p class="muted">Rekaman nilai tersimpan permanen untuk melacak tren skor, gap Passing Grade, kekuatan &amp; kelemahan per sub-materi, serta progres 100 paket.</p>
       </div>
       <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+        <span class="pill pill-admin">🔐 Mode Admin</span>
         <span class="pill ${serverSynced ? "pill-success" : "pill-warn"}">
           ${syncBadgeLabel}
         </span>
+        <button type="button" id="an-refresh" class="btn btn-secondary btn-sm">Muat Ulang</button>
         <a href="./api/history/export/csv${pesertaQuery}" class="btn btn-primary btn-sm">Unduh CSV (Excel) ↓</a>
         <a href="./api/history/export/json${pesertaQuery}" class="btn btn-secondary btn-sm">Backup JSON ↓</a>
         <button type="button" id="an-clear-all" class="btn btn-danger-outline btn-sm" ${allHistory.length === 0 ? "disabled" : ""}>Hapus Semua</button>
+        <button type="button" id="an-logout" class="btn btn-ghost btn-sm">Keluar Admin</button>
       </div>
     </div>
 
@@ -695,10 +769,22 @@ export function renderAnalyticsView({
   const clearAllBtn = document.getElementById("an-clear-all");
   if (clearAllBtn) {
     clearAllBtn.addEventListener("click", async () => {
-      if (!window.confirm("Hapus seluruh riwayat tryout tersimpan (lokal & server)? Tindakan ini tidak bisa dibatalkan.")) {
+      if (!window.confirm("Hapus seluruh riwayat tryout tersimpan di server? Tindakan ini tidak bisa dibatalkan.")) {
         return;
       }
       await onClearAll();
+    });
+  }
+  const refreshBtn = document.getElementById("an-refresh");
+  if (refreshBtn && typeof onRefresh === "function") {
+    refreshBtn.addEventListener("click", async () => {
+      await onRefresh();
+    });
+  }
+  const logoutBtn = document.getElementById("an-logout");
+  if (logoutBtn && typeof onLogout === "function") {
+    logoutBtn.addEventListener("click", async () => {
+      await onLogout();
     });
   }
 }

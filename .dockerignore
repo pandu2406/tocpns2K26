@@ -8,3 +8,5 @@ start.bat
 .gitattributes
 data/tryout_history.json
 data/*.tmp.*
+.env
+.env.local
